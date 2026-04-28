@@ -16,19 +16,22 @@ import java.util.List;
 import java.util.Objects;
 
 public class  Main {
+    private static final String FILE_NAME = "Austin_Animal_Center.csv";
+
+
 
     public static void main(String[] args) {
-        // some constants
-        final String FILE_NAME = "mycsv.csv";
-        final int LABEL_ATTR_INDEX = 10;
 
-        // parse CSV data
-        List<String[]> parsedLines = null;
+
+        // CSV einlesen
+        List<String[]> parsedLines;
         try {
             parsedLines = CSVReader.readCsvToArray("target/classes/" + FILE_NAME, ";", true);
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+
 
         // define data types of the dataset
         ArrayList<Boolean> attrIsContinuous = new ArrayList<>();
