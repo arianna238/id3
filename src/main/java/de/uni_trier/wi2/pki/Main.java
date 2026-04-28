@@ -47,8 +47,6 @@ public class  Main {
         attrIsContinuous.add(9, true);
         attrIsContinuous.add(10, false);
 
-
-        System.out.println("test");
         // Train model, evaluate model, write XML, ...
     }
 

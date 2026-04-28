@@ -21,6 +21,11 @@ public class EqualFrequencyDiscretization extends BinningDiscretizer {
      */
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
 
+        int n = examples.size();
+
+        List<Object[]> sorted = new ArrayList<>(examples);
+        sorted.sort(Comparator.comparingDouble(e -> Double.p))
+
 
         return result;
     }
