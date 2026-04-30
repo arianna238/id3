@@ -19,15 +19,55 @@ public class EqualFrequencyDiscretization extends BinningDiscretizer {
      * @param attributeId  The ID of the attribute to discretize.
      * @return the list of discretized examples.
      */
+    @Override
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
+        if (!ensureQualityStandards(examples, numberOfBins, attributeId)) {
+            return new ArrayList<>();
+        }
 
-        int n = examples.size();
+        List<IndexedExample> sortedExamples = new ArrayList<>();
 
-        List<Object[]> sorted = new ArrayList<>(examples);
-        sorted.sort(Comparator.comparingDouble(e -> Double.p))
+        for (int i = 0; i < examples.size(); i++) {
+            sortedExamples.add(new IndexedExample(i, examples.get(i)));
+        }
 
+        sortedExamples.sort(Comparator.comparingDouble(
+                item -> Double.parseDouble(item.example[attributeId].toString())
+        ));
+
+        Object[][] discretizedExamples = new Object[examples.size()][];
+        int numberOfExamples = examples.size();
+
+        for (int i = 0; i < sortedExamples.size(); i++) {
+            IndexedExample item = sortedExamples.get(i);
+            Object[] copy = Arrays.copyOf(item.example, item.example.length);
+
+            int bin = (int) ((long) i * numberOfBins / numberOfExamples);
+
+            if (bin >= numberOfBins) {
+                bin = numberOfBins - 1;
+            }
+
+            copy[attributeId] = "bin_" + bin;
+            discretizedExamples[item.originalIndex] = copy;
+        }
+
+        List<Object[]> result = new ArrayList<>();
+
+        for (Object[] example : discretizedExamples) {
+            result.add(example);
+        }
 
         return result;
     }
 
+    private static class IndexedExample {
+        private final int originalIndex;
+        private final Object[] example;
+
+        private IndexedExample(int originalIndex, Object[] example) {
+            this.originalIndex = originalIndex;
+            this.example = example;
+        }
+    }
 }

@@ -1,10 +1,8 @@
 package de.uni_trier.wi2.pki.preprocess;
 
-import java.io.Console;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Class that holds logic for discretizing values.
@@ -19,34 +17,45 @@ public class EqualWidthDiscretization extends BinningDiscretizer {
      * @param attributeId  The ID of the attribute to discretize.
      * @return the list of discretized examples.
      */
-
-
+    @Override
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
+        if (!ensureQualityStandards(examples, numberOfBins, attributeId)) {
+            return new ArrayList<>();
+        }
 
-        //min und max
         double min = Double.MAX_VALUE;
         double max = -Double.MAX_VALUE;
 
-        for (Object[] example : examples){
-            double val = Double.parseDouble(example[attributeId].toString());
-            if (val < min) min = val;
-            if (val > max) max = val;
+        for (Object[] example : examples) {
+            double value = Double.parseDouble(example[attributeId].toString());
+            min = Math.min(min, value);
+            max = Math.max(max, value);
         }
 
         double width = (max - min) / numberOfBins;
 
-        List<Object[]> outputList = new ArrayList<>();
+        List<Object[]> result = new ArrayList<>();
 
-        for(Object[] example:examples){
+        for (Object[] example : examples) {
             Object[] copy = Arrays.copyOf(example, example.length);
-            double val = Double.parseDouble(example[attributeId].toString());
+            double value = Double.parseDouble(example[attributeId].toString());
 
-            int bin = (int) ((val - min) / width);
-            if (bin >= numberOfBins) bin = numberOfBins - 1;
+            int bin;
+
+            if (width == 0) {
+                bin = 0;
+            } else {
+                bin = (int) ((value - min) / width);
+
+                if (bin >= numberOfBins) {
+                    bin = numberOfBins - 1;
+                }
+            }
 
             copy[attributeId] = "bin_" + bin;
-            outputList.add(copy);
+            result.add(copy);
         }
-        return outputList;
+
+        return result;
     }
 }

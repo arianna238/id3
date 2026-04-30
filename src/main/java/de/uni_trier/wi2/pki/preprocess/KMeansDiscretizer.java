@@ -11,6 +11,8 @@ import java.util.Comparator;
  */
 public class KMeansDiscretizer extends BinningDiscretizer {
 
+    private static final int MAX_ITERATIONS = 100;
+
     /**
      * Discretizes a collection of examples according to the number of bins (clusters) and the respective attribute ID.
      *
@@ -19,12 +21,55 @@ public class KMeansDiscretizer extends BinningDiscretizer {
      * @param attributeId  The ID of the attribute to discretize.
      * @return the list of discretized examples.
      */
+    @Override
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
+        if (!ensureQualityStandards(examples, numberOfBins, attributeId)) {
+            return new ArrayList<>();
+        }
 
+        int k = Math.min(numberOfBins, examples.size());
+
+        double[] values = new double[examples.size()];
+
+        for (int i = 0; i < examples.size(); i++) {
+            values[i] = Double.parseDouble(examples.get(i)[attributeId].toString());
+        }
+
+        double[] centroids = initializeCentroids(values, k);
+        int[] clusters = new int[values.length];
+
+        Arrays.fill(clusters, -1);
+
+        for (int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
+            boolean changed = false;
+
+            for (int i = 0; i < values.length; i++) {
+                int nearestIndex = findNearestCentroid(values[i], centroids);
+
+                if (clusters[i] != nearestIndex) {
+                    clusters[i] = nearestIndex;
+                    changed = true;
+                }
+            }
+
+            double[] newCentroids = calculateNewCentroids(values, clusters, centroids, k);
+            centroids = newCentroids;
+
+            if (!changed) {
+                break;
+            }
+        }
+
+        List<Object[]> result = new ArrayList<>();
+
+        for (int i = 0; i < examples.size(); i++) {
+            Object[] copy = Arrays.copyOf(examples.get(i), examples.get(i).length);
+            copy[attributeId] = "cluster_" + clusters[i];
+            result.add(copy);
+        }
 
         return result;
     }
-
 
     /**
      * Initializes the centroids for the K-means algorithm.
@@ -34,6 +79,15 @@ public class KMeansDiscretizer extends BinningDiscretizer {
      * @return An array of initial centroids.
      */
     private double[] initializeCentroids(double[] values, int numberOfBins) {
+        double[] sortedValues = Arrays.copyOf(values, values.length);
+        Arrays.sort(sortedValues);
+
+        double[] centroids = new double[numberOfBins];
+
+        for (int i = 0; i < numberOfBins; i++) {
+            int index = (int) ((long) i * sortedValues.length / numberOfBins);
+            centroids[i] = sortedValues[index];
+        }
 
         return centroids;
     }
@@ -46,6 +100,17 @@ public class KMeansDiscretizer extends BinningDiscretizer {
      * @return The index of the nearest centroid.
      */
     private int findNearestCentroid(double value, double[] centroids) {
+        int nearestIndex = 0;
+        double nearestDistance = Math.abs(value - centroids[0]);
+
+        for (int i = 1; i < centroids.length; i++) {
+            double distance = Math.abs(value - centroids[i]);
+
+            if (distance < nearestDistance) {
+                nearestDistance = distance;
+                nearestIndex = i;
+            }
+        }
 
         return nearestIndex;
     }
@@ -58,7 +123,30 @@ public class KMeansDiscretizer extends BinningDiscretizer {
      * @param numberOfBins The number of clusters.
      * @return The recalculated centroids.
      */
-    private double[] calculateNewCentroids(double[] values, int[] clusters, int numberOfBins) {
+
+    private double[] calculateNewCentroids(
+            double[] values,
+            int[] clusters,
+            double[] oldCentroids,
+            int numberOfBins
+    ) {
+        double[] sums = new double[numberOfBins];
+        int[] counts = new int[numberOfBins];
+        double[] centroids = new double[numberOfBins];
+
+        for (int i = 0; i < values.length; i++) {
+            int cluster = clusters[i];
+            sums[cluster] += values[i];
+            counts[cluster]++;
+        }
+
+        for (int i = 0; i < numberOfBins; i++) {
+            if (counts[i] == 0) {
+                centroids[i] = oldCentroids[i];
+            } else {
+                centroids[i] = sums[i] / counts[i];
+            }
+        }
 
         return centroids;
     }

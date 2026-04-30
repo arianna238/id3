@@ -19,7 +19,6 @@ public class  Main {
     private static final String FILE_NAME = "Austin_Animal_Center.csv";
 
 
-
     public static void main(String[] args) {
 
 
@@ -30,7 +29,6 @@ public class  Main {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
 
 
         // define data types of the dataset
@@ -48,6 +46,6 @@ public class  Main {
         attrIsContinuous.add(10, false);
 
         // Train model, evaluate model, write XML, ...
-    }
 
+    }
 }
