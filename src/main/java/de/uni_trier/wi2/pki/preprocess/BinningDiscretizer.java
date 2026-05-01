@@ -39,15 +39,18 @@ public abstract class BinningDiscretizer {
      * Checks if examples exist and have records.
      */
     private boolean inspectExamplesExistence(List<Object[]> examples) {
-        if (examples.isEmpty()) {
-            System.err.println("Examples enthält keine Datensätze");
-            return false;
-        }
 
         if (examples == null) {
             System.err.println("Examples ist null");
             return false;
         }
+
+        if (examples.isEmpty()) {
+            System.err.println("Examples enthält keine Datensätze");
+            return false;
+        }
+
+
         return true;
     }
 
