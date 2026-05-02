@@ -12,9 +12,7 @@ public class DecisionTree extends DecisionTreeNode {
      * @param attributeIndex Index for current attribute.
      * @param elements       Elements for current node.
      */
-    public DecisionTree(int attributeIndex, Collection<Object[]> elements) {
-        super(null, elements, attributeIndex);
-    }
+    public DecisionTree(int attributeIndex, Collection<Object[]> elements) { super(null, elements, attributeIndex);}
 
     /**
      * Predict the class of a single example.
@@ -24,8 +22,18 @@ public class DecisionTree extends DecisionTreeNode {
      */
     public String predict(Object[] example) {
 
+        // Vom aktuellen Baum aus bis zum passenden Blatt laufen
+        DecisionTreeNode classificationNode = getClassificationNode(example);
 
-        return leafNode.getLabelClass();
+        String result = "Es wurde keine Klasse gefunden";
+
+        // Wenn ein Blatt gefunden wurde, steht dort das Klassenlabel
+        if (classificationNode instanceof DecisionTreeLeafNode) {
+            DecisionTreeLeafNode leaf = (DecisionTreeLeafNode) classificationNode;
+            result = leaf.getLabelClass();
+        }
+
+        return result;
     }
 
     /**
@@ -38,7 +46,13 @@ public class DecisionTree extends DecisionTreeNode {
         ArrayList<String> results = new ArrayList<>();
 
 
+        // Jedes Beispiel einzeln durchgehen und die Vorhersage speichern
+        for (int i = 0; i < examples.size(); i++) {
+            Object[] currentExample = examples.get(i);
+            String prediction = predict(currentExample);
 
+            results.add(prediction);
+        }
 
         return results;
     }
