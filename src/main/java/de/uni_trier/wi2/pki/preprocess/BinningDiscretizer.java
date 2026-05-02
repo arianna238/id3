@@ -20,61 +20,64 @@ public abstract class BinningDiscretizer {
      */
     public abstract List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId);
 
-    /**
-     * Performs comprehensive input verification.
-     */
+
     protected boolean ensureQualityStandards(List<Object[]> examples, int numberOfBins, int attributeId) {
-        if (!inspectExamplesExistence(examples)) {
+        if (!inspectExamples(examples)) {
             return false;
         }
-        if (!inspectBinRequirements(numberOfBins, examples)) {
+        if (!inspectBin(numberOfBins, examples)) {
             return false;
         }
-        if (!inspectAttributeValidity(attributeId, examples)) {
+        if (!inspectAttribute(attributeId, examples)) {
             return false;
         }
         return true;
     }
-    /**
-     * Checks if examples exist and have records.
-     */
-    private boolean inspectExamplesExistence(List<Object[]> examples) {
 
+    //Wird überprüft ob die datensätze leer sind und ob die null Werte haben
+
+    private boolean inspectExamples(List<Object[]> examples) {
         if (examples == null) {
-            System.err.println("Examples ist null");
+            System.err.println("Das Beispiel ist null");
             return false;
         }
 
         if (examples.isEmpty()) {
-            System.err.println("Examples enthält keine Datensätze");
+            System.err.println("Das Beispiel enthält keine Datensätze");
             return false;
         }
-
 
         return true;
     }
 
-    /**
-     * Checks bin requirements.
-     */
-    private boolean inspectBinRequirements(int numberOfBins, List<Object[]> examples) {
-        if (numberOfBins <= 0) {
-            System.err.println("NumberOfBins ist kleiner als 0");
-            return false;
-        }
-        return true;
-    }
-    /**
-     * Checks attribute index validity.
-     */
-    private boolean inspectAttributeValidity(int attributeId, List<Object[]> examples) {
-        if (examples.isEmpty()) {
-            return true;
-        }
+    //Die Atributen werden validiert
+    private boolean inspectAttribute(int attributeId, List<Object[]> examples) {
         if (attributeId < 0) {
             System.err.println("AttributeId darf nicht negativ sein");
             return false;
         }
+
+        int columns = examples.get(0).length;
+
+        if (attributeId >= columns) {
+            System.err.println("AttributeId ist zu gross");
+            return false;
+        }
+
+        return true;
+    }
+    //Checks bin Voraussetzungen
+    private boolean inspectBin(int numberOfBins, List<Object[]> examples) {
+        if (numberOfBins <= 0) {
+            System.err.println("Anzahl von Bins muss groesser als 0 sein");
+            return false;
+        }
+
+        if (numberOfBins > examples.size()) {
+            System.err.println("Anzahl von Bins ist groesser als die Anzahl der Beispiele");
+            return false;
+        }
+
         return true;
     }
 }

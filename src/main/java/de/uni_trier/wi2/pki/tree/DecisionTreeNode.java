@@ -45,7 +45,7 @@ public class DecisionTreeNode {
     /**
      * Adds a split to the current node.
      *
-     * @param Object     CSV attribute for which a split is made.
+     * @param Object           CSV attribute for which a split is made.
      * @param decisionTreeNode Child decision tree node.
      */
 
@@ -60,53 +60,90 @@ public class DecisionTreeNode {
      * @return the leaf node.
      */
     protected DecisionTreeNode getClassificationNode(Object[] example) {
+        // Wenn der Knoten keine Kinder hat, sind wir bei einem Blatt
+        if (isLeafNode()) {
+            return this;
+        }
+            // Falls kein richtiges Attribut gespeichert ist, nehmen wir einen vorhandenen Kindknoten
+            // Das ist z.B. fuer einfache Sonderfaelle hilfreich
+            if (attributeIndex < 0) {
+                return getFallbackNode(example);
+            }
+
+            // Falls das Beispiel nicht passt, nehmen wir auch einen vorhandenen Kindknoten
+            if (example == null || attributeIndex >= example.length) {
+                return getFallbackNode(example);
+            }
+
+            String attributeValue = String.valueOf(example[attributeIndex]);
+            DecisionTreeNode nextNode = splits.get(attributeValue);
+
+            // Falls der Wert nicht im Baum vorkommt
+            if (nextNode == null) {
+                return getFallbackNode(example);
+            }
+
+            return nextNode.getClassificationNode(example);
+        }
+        //Hilfsmethode, falls kein passender Zweig gefunden wird
+        // Wir nehmen einfach den ersten vorhandenen Zweig
+        // Danach laufen wir weiter, bis ein Blatt gefunden wird
+
+    private DecisionTreeNode getFallbackNode(Object[] example) {
+
+        for (DecisionTreeNode child : splits.values()) {
+                return child.getClassificationNode(example);
+            }
+
+            return this;
+        }
+
+        /**
+         * Returns the index of the attribute used in the current node.
+         *
+         * @return Index of the attribute used in the current node.
+         */
+        public int getAttributeIndex () {
+            return attributeIndex;
+        }
+
+        /**
+         * Returns parent node of current node.
+         *
+         * @return Parent node of current node.
+         */
+        public DecisionTreeNode getParent () {
+            return parent;
+        }
+
+        /**
+         * Returns the checked split condition values and the nodes for these conditions.
+         *
+         * @return The checked split condition values and the nodes for these conditions.
+         */
+        public HashMap<String, DecisionTreeNode> getSplits () {
+            return splits;
+        }
+
+        /**
+         * Returns elements of current node.
+         *
+         * @return Elements of current node.
+         */
+
+        public Collection<Object[]> getElements () {
+            return elements;
+        }
+
+        /**
+         * Checks if current node is a leaf node.
+         *
+         * @return True, if leaf node.
+         */
+        public boolean isLeafNode () {
+            return splits == null || splits.isEmpty();
+        }
 
     }
 
-    /**
-     * Returns the index of the attribute used in the current node.
-     *
-     * @return Index of the attribute used in the current node.
-     */
-    public int getAttributeIndex() {
-        return attributeIndex;
-    }
 
-    /**
-     * Returns parent node of current node.
-     *
-     * @return Parent node of current node.
-     */
-    public DecisionTreeNode getParent() {
-        return parent;
-    }
-
-    /**
-     * Returns the checked split condition values and the nodes for these conditions.
-     *
-     * @return The checked split condition values and the nodes for these conditions.
-     */
-    public HashMap<String, DecisionTreeNode> getSplits() {
-        return splits;
-    }
-
-    /**
-     * Returns elements of current node.
-     *
-     * @return Elements of current node.
-     */
-
-    public Collection<Object[]> getElements() {
-        return elements;
-    }
-
-    /**
-     * Checks if current node is a leaf node.
-     *
-     * @return True, if leaf node.
-     */
-    public boolean isLeafNode() {
-        return false;
-    }
-
-}
