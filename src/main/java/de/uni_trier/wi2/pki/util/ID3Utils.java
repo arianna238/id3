@@ -129,6 +129,9 @@ public class ID3Utils {
      * @return the index of the attribute to select next.
      */
     public static int selectEfficientAttribute(Collection<Object[]> examples, int labelIndex) {
+        if (examples == null || examples.isEmpty()) {
+            return -1;
+        }
         int numberOfAttributes = examples.iterator().next().length;
 
         int bestAttribute = -1;
@@ -159,6 +162,16 @@ public class ID3Utils {
      * @return the class name of the dominant class.
      */
     public static String getDominantClass(Collection<Object[]> examples, int labelIndex) {
+
+        if (examples.isEmpty()) {
+            return "Es ist leer";
+        }
+        if (examples==null) {
+            return "Beispiel ist null";
+        }
+
+        // In dieser Map speichern wir, wie oft jede Klasse vorkommt
+
         Map<String, Integer> labelCounts = new HashMap<>();
 
         // wie oft kommt jede Klasse vor
@@ -172,7 +185,7 @@ public class ID3Utils {
             labelCounts.put(label, labelCounts.get(label) + 1);
         }
 
-        String mostCommonLabel = null;
+        String mostCommonLabel = "Nicht bekannt";
         int highestCount = -1;
 
         // Welche Klasse kommt am häufigsten vor
@@ -200,7 +213,10 @@ public class ID3Utils {
      */
     public static double getClassificationAccuracy(DecisionTree decisionTree, Collection<Object[]> validationExamples, int labelIndex) {
 
-        if (validationExamples == null || validationExamples.isEmpty()) {
+        if (validationExamples.isEmpty()) {
+            return 0.0;
+        }
+        if (validationExamples==null) {
             return 0.0;
         }
 
