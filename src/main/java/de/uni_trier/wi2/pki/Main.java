@@ -28,8 +28,8 @@ public class  Main {
             parsedLines = CSVReader.readCsvToArray("target/classes/" + FILE_NAME, ";", true);
         } catch (IOException e) {
             e.printStackTrace();
+            return;
         }
-
 
 
         // define data types of the dataset
