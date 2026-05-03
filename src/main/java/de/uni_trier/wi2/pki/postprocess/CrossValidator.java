@@ -4,6 +4,7 @@ import de.uni_trier.wi2.pki.tree.DecisionTree;
 import de.uni_trier.wi2.pki.util.ID3Utils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.BiFunction;
 
@@ -24,19 +25,23 @@ public class CrossValidator {
                                                       BiFunction<List<Object[]>, Integer, DecisionTree> trainFunction,
                                                       int numFolds) {
 
-        // Falls die Eingaben ungültig sind, kann keine Cross-Validation gemacht werden
-        //brauchen wir das???
+        // Prüfen, ob Cross-Validation überhaupt möglich ist
         if (dataset == null || dataset.isEmpty() || trainFunction == null || numFolds <= 1) {
-            System.out.println("Cross-validation nicht moeglich.");
-            return null;
+            throw new IllegalArgumentException("Cross-validation nicht moeglich.");
         }
 
-        // Falls mehr Folds als Datensatze gewünscht sind
+        // Falls mehr Folds als Beispiele angegeben wurden
         if (numFolds > dataset.size()) {
             numFolds = dataset.size();
         }
 
-        int foldSize = dataset.size() / numFolds;
+        // Kopie erstellen, damit der originale Datensatz nicht verändert wird
+        List<Object[]> shuffledDataset = new ArrayList<>(dataset);
+
+        // Datensatz mischen, damit die Folds nicht von der Reihenfolge abhängen
+        Collections.shuffle(shuffledDataset);
+
+        int foldSize = shuffledDataset.size() / numFolds;
 
         DecisionTree bestModel = null;
         double accuracyBestModel = -1.0;
@@ -46,39 +51,34 @@ public class CrossValidator {
             int start = i * foldSize;
             int end;
 
-            // Der letzte Fold bekommt auch den Rest,
-            // falls die Datensätze nicht genau teilbar sind
+            // Der letzte Fold bekommt auch den Rest
             if (i == numFolds - 1) {
-                end = dataset.size();
+                end = shuffledDataset.size();
             } else {
                 end = (i + 1) * foldSize;
             }
 
-            // Testdaten: aktueller Fold
-            List<Object[]> testData = new ArrayList<>(dataset.subList(start, end));
+            // Testdaten sind der aktuelle Fold
+            List<Object[]> testData = new ArrayList<>(shuffledDataset.subList(start, end));
 
-            // Trainingsdaten: alles vor und nach dem aktuellen Fold
+            // Trainingsdaten sind alle Daten außer dem aktuellen Fold
             List<Object[]> trainData = new ArrayList<>();
-            trainData.addAll(dataset.subList(0, start));
-            trainData.addAll(dataset.subList(end, dataset.size()));
+            trainData.addAll(shuffledDataset.subList(0, start));
+            trainData.addAll(shuffledDataset.subList(end, shuffledDataset.size()));
 
-            // Modell mit den Trainingsdaten trainieren
+            // Baum mit Trainingsdaten lernen
             DecisionTree model = trainFunction.apply(trainData, labelAttribute);
 
-            // Genauigkeit auf den Testdaten berechnen
+            // Genauigkeit auf Testdaten berechnen
             double accuracy = ID3Utils.getClassificationAccuracy(model, testData, labelAttribute);
 
             System.out.println("Fold " + (i + 1) + " accuracy: " + accuracy);
 
-            // Falls dieses Modell besser ist, merken wir es uns
+            // Bestes Modell merken
             if (accuracy > accuracyBestModel) {
                 accuracyBestModel = accuracy;
                 bestModel = model;
             }
         }
-
-        System.out.println("Classification accuracy of best model: " + accuracyBestModel);
-
-        return bestModel;
     }
 }
