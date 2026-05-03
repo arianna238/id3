@@ -80,5 +80,8 @@ public class CrossValidator {
                 bestModel = model;
             }
         }
+        System.out.println("Classification accuracy of best model: " + accuracyBestModel);
+
+        return bestModel;
     }
 }
