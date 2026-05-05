@@ -4,7 +4,6 @@ import de.uni_trier.wi2.pki.tree.DecisionTree;
 import de.uni_trier.wi2.pki.util.ID3Utils;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.function.BiFunction;
 
@@ -21,67 +20,60 @@ public class CrossValidator {
      * @param trainFunction  the function to train the model with.
      * @param numFolds       the number of data folds.
      */
-    public static DecisionTree performCrossValidation(List<Object[]> dataset, int labelAttribute,
-                                                      BiFunction<List<Object[]>, Integer, DecisionTree> trainFunction,
+    public static DecisionTree performCrossValidation(List<Object[]> dataset, int labelAttribute, BiFunction<List<Object[]>, Integer, DecisionTree> trainFunction,
                                                       int numFolds) {
 
-        // Prüfen, ob Cross-Validation überhaupt möglich ist
-        if (dataset == null || dataset.isEmpty() || trainFunction == null || numFolds <= 1) {
+        if (dataset == null || dataset.isEmpty() || trainFunction == null || numFolds < 2) {
             throw new IllegalArgumentException("Cross-validation nicht moeglich.");
         }
 
-        // Falls mehr Folds als Beispiele angegeben wurden
         if (numFolds > dataset.size()) {
             numFolds = dataset.size();
         }
 
-        // Kopie erstellen, damit der originale Datensatz nicht verändert wird
-        List<Object[]> shuffledDataset = new ArrayList<>(dataset);
+        List<List<Object[]>> folds = new ArrayList<>();
 
-        // Datensatz mischen, damit die Folds nicht von der Reihenfolge abhängen
-        Collections.shuffle(shuffledDataset);
-
-        int foldSize = shuffledDataset.size() / numFolds;
-
-        DecisionTree bestModel = null;
-        double accuracyBestModel = -1.0;
-
+        // Leere Folds erstellen
         for (int i = 0; i < numFolds; i++) {
+            folds.add(new ArrayList<>());
+        }
 
-            int start = i * foldSize;
-            int end;
+        // Beispiele gleichmaessig auf die Folds verteilen
+        for (int i = 0; i < dataset.size(); i++) {
+            int foldIndex = i % numFolds;
+            folds.get(foldIndex).add(dataset.get(i));
+        }
 
-            // Der letzte Fold bekommt auch den Rest
-            if (i == numFolds - 1) {
-                end = shuffledDataset.size();
-            } else {
-                end = (i + 1) * foldSize;
+        double accuracySum = 0.0;
+
+        // Jeder Fold ist einmal Testmenge
+        for (int i = 0; i < numFolds; i++) {
+            List<Object[]> testData = folds.get(i);
+            List<Object[]> trainData = new ArrayList<>();
+
+            // Alle anderen Folds sind Trainingsmenge
+            for (int j = 0; j < numFolds; j++) {
+                if (j != i) {
+                    trainData.addAll(folds.get(j));
+                }
             }
 
-            // Testdaten sind der aktuelle Fold
-            List<Object[]> testData = new ArrayList<>(shuffledDataset.subList(start, end));
+            DecisionTree currentTree = trainFunction.apply(trainData, labelAttribute);
+            double accuracy = ID3Utils.getClassificationAccuracy(currentTree, testData, labelAttribute);
 
-            // Trainingsdaten sind alle Daten außer dem aktuellen Fold
-            List<Object[]> trainData = new ArrayList<>();
-            trainData.addAll(shuffledDataset.subList(0, start));
-            trainData.addAll(shuffledDataset.subList(end, shuffledDataset.size()));
-
-            // Baum mit Trainingsdaten lernen
-            DecisionTree model = trainFunction.apply(trainData, labelAttribute);
-
-            // Genauigkeit auf Testdaten berechnen
-            double accuracy = ID3Utils.getClassificationAccuracy(model, testData, labelAttribute);
+            accuracySum += accuracy;
 
             System.out.println("Fold " + (i + 1) + " accuracy: " + accuracy);
-
-            // Bestes Modell merken
-            if (accuracy > accuracyBestModel) {
-                accuracyBestModel = accuracy;
-                bestModel = model;
-            }
         }
-        System.out.println("Classification accuracy of best model: " + accuracyBestModel);
 
+        // Durchschnitt wie in der Vorlesung berechnen
+        double accuracyBestModel = accuracySum / numFolds;
+
+        // Die Methode muss einen DecisionTree zurueckgeben.
+        // Deshalb trainieren wir am Ende einen Baum mit allen Daten.
+        DecisionTree bestModel = trainFunction.apply(dataset, labelAttribute);
+
+        System.out.println("Classification accuracy of best model: " + accuracyBestModel);
         return bestModel;
     }
 }
