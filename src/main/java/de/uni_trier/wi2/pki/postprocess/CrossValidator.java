@@ -23,13 +23,21 @@ public class CrossValidator {
     public static DecisionTree performCrossValidation(List<Object[]> dataset, int labelAttribute, BiFunction<List<Object[]>, Integer, DecisionTree> trainFunction,
                                                       int numFolds) {
 
-        if (dataset == null || dataset.isEmpty() || trainFunction == null || numFolds < 2) {
+        // Cross-Validation braucht mindestens zwei Datensaetze und zwei Folds
+        if (dataset == null || dataset.size() < 2 || trainFunction == null || numFolds < 2) {
             throw new IllegalArgumentException("Cross-validation nicht moeglich.");
         }
 
+        // Wenn mehr Folds als Datensaetze angegeben wurden, wird numFolds angepasst
         if (numFolds > dataset.size()) {
             numFolds = dataset.size();
         }
+
+        // Kopie erstellen, damit der originale Datensatz nicht veraendert wird
+        List<Object[]> shuffledDataset = new ArrayList<>(dataset);
+
+        // Daten mischen, damit die Folds nicht nur von der Reihenfolge abhaengen
+        java.util.Collections.shuffle(shuffledDataset, new java.util.Random(42));
 
         List<List<Object[]>> folds = new ArrayList<>();
 
@@ -39,14 +47,14 @@ public class CrossValidator {
         }
 
         // Beispiele gleichmaessig auf die Folds verteilen
-        for (int i = 0; i < dataset.size(); i++) {
+        for (int i = 0; i < shuffledDataset.size(); i++) {
             int foldIndex = i % numFolds;
-            folds.get(foldIndex).add(dataset.get(i));
+            folds.get(foldIndex).add(shuffledDataset.get(i));
         }
 
         double accuracySum = 0.0;
 
-        // Jeder Fold ist einmal Testmenge
+        // Jeder Fold wird einmal als Testmenge benutzt
         for (int i = 0; i < numFolds; i++) {
             List<Object[]> testData = folds.get(i);
             List<Object[]> trainData = new ArrayList<>();
@@ -58,7 +66,10 @@ public class CrossValidator {
                 }
             }
 
+            // Baum mit den Trainingsdaten erstellen
             DecisionTree currentTree = trainFunction.apply(trainData, labelAttribute);
+
+            // Accuracy auf dem aktuellen Test-Fold berechnen
             double accuracy = ID3Utils.getClassificationAccuracy(currentTree, testData, labelAttribute);
 
             accuracySum += accuracy;

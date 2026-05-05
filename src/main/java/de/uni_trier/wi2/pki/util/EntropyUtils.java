@@ -7,9 +7,6 @@ import java.util.*;
  */
 public class EntropyUtils {
 
-
-
-
     /**
      * Calculates the information gain for all attributes
      *
@@ -19,7 +16,23 @@ public class EntropyUtils {
      * @return the information gain for each attribute
      */
     public static List<Double> calcInformationGain(Collection<Object[]> matrix, int labelIndex) {
+        List<Double> gains = new ArrayList<>();
 
+        if (matrix == null || matrix.isEmpty()) {
+            return gains;
+        }
+
+        int numberOfAttributes = matrix.iterator().next().length;
+
+        // Alle Attribute durchgehen, aber das Label nicht berechnen
+        for (int i = 0; i < numberOfAttributes; i++) {
+            if (i != labelIndex) {
+                double gain = calcInformationGainForAttribute(i, matrix, labelIndex);
+                gains.add(gain);
+            }
+        }
+
+        return gains;
     }
 
     /**
@@ -32,7 +45,17 @@ public class EntropyUtils {
      * @return the information gain for a single attribute
      */
     public static double calcInformationGainForAttribute(int attributeIndex, Collection<Object[]> matrix, int labelIndex) {
+        if (matrix == null || matrix.isEmpty()) {
+            return 0.0;
+        }
 
+        // Entropie vor dem Split
+        double entropy = calculateEntropy(getLabelCounts(matrix, labelIndex));
+
+        // Entropie nach dem Split
+        double restEntropy = calculateRestEntropyForAttribute(attributeIndex, matrix, labelIndex);
+
+        return entropy - restEntropy;
     }
 
     /**
@@ -42,7 +65,29 @@ public class EntropyUtils {
      * @return the entropy for the given array
      */
     public static double calculateEntropy(long[] counts) {
+        if (counts == null || counts.length == 0) {
+            return 0.0;
+        }
 
+        long sum = 0;
+
+        for (long count : counts) {
+            sum += count;
+        }
+
+        if (sum == 0) {
+            return 0.0;
+        }
+
+        double entropy = 0.0;
+
+        // Formel aus der Vorlesung: - Summe p * log2(p)
+        for (long count : counts) {
+            if (count > 0) {
+                double probability = (double) count / sum;
+                entropy -= probability * (Math.log(probability) / Math.log(2));
+            }
+        }
 
         return entropy;
     }
@@ -57,6 +102,32 @@ public class EntropyUtils {
      * @return the rest entropy for a single attribute
      */
     public static double calculateRestEntropyForAttribute(int attributeIndex, Collection<Object[]> matrix, int labelIndex) {
+        if (matrix == null || matrix.isEmpty()) {
+            return 0.0;
+        }
+
+        Map<Object, Integer> valueCounts = new HashMap<>();
+
+        // Zaehlen, wie oft jeder Attributwert vorkommt
+        for (Object[] row : matrix) {
+            Object value = row[attributeIndex];
+            valueCounts.put(value, valueCounts.getOrDefault(value, 0) + 1);
+        }
+
+        double restEntropy = 0.0;
+
+        // Fuer jeden Attributwert die Entropie berechnen und gewichten
+        for (Object value : valueCounts.keySet()) {
+            double entropyForValue = calculateEntropyForAttributeValue(
+                    attributeIndex,
+                    matrix,
+                    value,
+                    labelIndex
+            );
+
+            double weight = (double) valueCounts.get(value) / matrix.size();
+            restEntropy += weight * entropyForValue;
+        }
 
         return restEntropy;
     }
@@ -72,9 +143,48 @@ public class EntropyUtils {
      * @return the entropy an attribute value
      */
     public static double calculateEntropyForAttributeValue(int attributeIndex, Collection<Object[]> matrix, Object value, int labelIndex) {
+        if (matrix == null || matrix.isEmpty()) {
+            return 0.0;
+        }
+
+        Map<Object, Integer> labelCounts = new HashMap<>();
+
+        // Nur Beispiele mit dem gesuchten Attributwert anschauen
+        for (Object[] row : matrix) {
+            if (Objects.equals(row[attributeIndex], value)) {
+                Object label = row[labelIndex];
+                labelCounts.put(label, labelCounts.getOrDefault(label, 0) + 1);
+            }
+        }
+
+        long[] counts = new long[labelCounts.size()];
+        int i = 0;
+
+        for (Integer count : labelCounts.values()) {
+            counts[i] = count;
+            i++;
+        }
 
         return calculateEntropy(counts);
     }
 
+    private static long[] getLabelCounts(Collection<Object[]> matrix, int labelIndex) {
+        Map<Object, Integer> labelCounts = new HashMap<>();
 
+        // Klassen im ganzen Datensatz zaehlen
+        for (Object[] row : matrix) {
+            Object label = row[labelIndex];
+            labelCounts.put(label, labelCounts.getOrDefault(label, 0) + 1);
+        }
+
+        long[] counts = new long[labelCounts.size()];
+        int i = 0;
+
+        for (Integer count : labelCounts.values()) {
+            counts[i] = count;
+            i++;
+        }
+
+        return counts;
+    }
 }
