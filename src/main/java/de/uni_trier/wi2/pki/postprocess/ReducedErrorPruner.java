@@ -33,6 +33,20 @@ public class ReducedErrorPruner {
      */
     public void prune(DecisionTree trainedDecisionTree, Collection<Object[]> validationExamples, int labelAttributeId) {
 
+        // Ohne Baum oder Pruning-Daten kann man nicht prunen.
+        if (trainedDecisionTree == null || validationExamples == null || validationExamples.isEmpty()) {
+            return;
+        }
+
+        // Baum merken, damit die Accuracy nach jedem Versuch neu berechnet werden kann.
+        decisionTree = trainedDecisionTree;
+
+        // Accuracy vor dem Pruning speichern.
+        classificationAccuracy = ID3Utils.getClassificationAccuracy(
+                decisionTree,
+                validationExamples,
+                labelAttributeId
+        );
 
         pruneTree(trainedDecisionTree, validationExamples, labelAttributeId);
     }
@@ -45,6 +59,78 @@ public class ReducedErrorPruner {
      * @param labelAttributeIndex     the label attribute index
      */
     private void pruneTree(DecisionTreeNode currentDecisionTreeNode, Collection<Object[]> validationExamples, int labelAttributeIndex) {
-    }
 
+        // Blaetter koennen nicht weiter gekuerzt werden.
+        if (currentDecisionTreeNode == null || currentDecisionTreeNode.isLeafNode()) {
+            return;
+        }
+
+        // Keys kopieren, weil sich die Splits beim Pruning aendern koennen.
+        List<String> splitKeys = new ArrayList<>(currentDecisionTreeNode.getSplits().keySet());
+
+        // Erst die Kinder pruefen, damit von unten nach oben gepruned wird.
+        for (String key : splitKeys) {
+            DecisionTreeNode child = currentDecisionTreeNode.getSplits().get(key);
+            pruneTree(child, validationExamples, labelAttributeIndex);
+        }
+
+        // Die Wurzel wird hier nicht ersetzt.
+        if (currentDecisionTreeNode.getParent() == null) {
+            return;
+        }
+
+        // Ohne Beispiele kann keine Mehrheitsklasse bestimmt werden.
+        if (currentDecisionTreeNode.getElements() == null || currentDecisionTreeNode.getElements().isEmpty()) {
+            return;
+        }
+
+        // Das neue Blatt bekommt die haeufigste Klasse an diesem Knoten.
+        String leafLabel = ID3Utils.getDominantClass(
+                currentDecisionTreeNode.getElements(),
+                labelAttributeIndex
+        );
+
+        DecisionTreeNode parent = currentDecisionTreeNode.getParent();
+
+        // Herausfinden, unter welchem Split-Wert der aktuelle Knoten haengt.
+        String splitValue = null;
+
+        for (String key : parent.getSplits().keySet()) {
+            if (parent.getSplits().get(key) == currentDecisionTreeNode) {
+                splitValue = key;
+                break;
+            }
+        }
+
+        if (splitValue == null) {
+            return;
+        }
+
+        // Alten Teilbaum merken, falls das Pruning schlechter wird.
+        DecisionTreeNode oldSubtree = parent.getSplits().get(splitValue);
+
+        // Teilbaum testweise durch ein Blatt ersetzen.
+        DecisionTreeLeafNode newLeaf = new DecisionTreeLeafNode(
+                parent,
+                currentDecisionTreeNode.getElements(),
+                leafLabel
+        );
+
+        parent.getSplits().put(splitValue, newLeaf);
+
+        // Accuracy nach dem testweisen Pruning berechnen.
+        double newAccuracy = ID3Utils.getClassificationAccuracy(
+                decisionTree,
+                validationExamples,
+                labelAttributeIndex
+        );
+
+        // Wenn die Accuracy gleich bleibt oder besser wird, behalten wir das Pruning.
+        if (newAccuracy >= classificationAccuracy) {
+            classificationAccuracy = newAccuracy;
+        } else {
+            // Wenn es schlechter wird, setzen wir den alten Teilbaum wieder ein.
+            parent.getSplits().put(splitValue, oldSubtree);
+        }
+    }
 }
