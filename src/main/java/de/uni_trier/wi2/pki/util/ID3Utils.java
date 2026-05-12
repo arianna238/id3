@@ -34,8 +34,9 @@ public class ID3Utils {
         return (DecisionTree) createTree(examples, labelIndex, maximumDepth, 1, null);
     }
 
-    private static DecisionTreeNode createTree(Collection<Object[]> examples, int labelIndex, int maximumDepth, int currentDepth, DecisionTreeNode parent) {
-        //Fall E ist leer.
+    private static DecisionTreeNode createTree(Collection<Object[]> examples, int labelIndex, int maximumDepth,
+                                               int currentDepth, DecisionTreeNode parent) {
+        // Fall: Es gibt keine Beispiele.
         // Dann nehmen wir als Klasse die haeufigste Klasse vom Elternknoten.
         if (examples == null || examples.isEmpty()) {
             String label = "nicht bekannt";
@@ -55,12 +56,12 @@ public class ID3Utils {
             return createLeaf(parent, examples, dominantClass);
         }
 
-        // Zusaetzliche Abbruchbedingung maximale Tiefe.
+        // Zusaetzliche Abbruchbedingung: maximale Tiefe.
         if (maximumDepth > 0 && currentDepth >= maximumDepth) {
             return createLeaf(parent, examples, dominantClass);
         }
 
-        // Effizientes Attribut A mit Information Gain auswaehlen.
+        // Effizientes Attribut mit Information Gain auswaehlen.
         int bestAttribute = selectEfficientAttribute(examples, labelIndex);
 
         // Falls kein Attribut mehr sinnvoll ist, erstellen wir ein Blatt.
@@ -70,12 +71,12 @@ public class ID3Utils {
 
         double informationGain = EntropyUtils.calcInformationGainForAttribute(bestAttribute, examples, labelIndex);
 
-        // Wenn der Information Gain 0 ist, bringt weiteres Splitten nichts
+        // Wenn der Information Gain 0 ist, bringt weiteres Splitten nichts.
         if (informationGain <= 0.0) {
             return createLeaf(parent, examples, dominantClass);
         }
 
-        // E nach den Werten von Attribut A partitionieren
+        // Beispiele nach den Werten des besten Attributs aufteilen.
         Map<Object, List<Object[]>> partitions = new HashMap<>();
 
         for (Object[] example : examples) {
@@ -95,7 +96,6 @@ public class ID3Utils {
 
         DecisionTreeNode currentNode;
 
-
         if (parent == null) {
             currentNode = new DecisionTree(bestAttribute, examples);
         } else {
@@ -114,7 +114,7 @@ public class ID3Utils {
                     currentNode
             );
 
-            // Kante wird mit dem Attributwert markiert.
+            // Kante wird mit dem Attributwert beschriftet.
             currentNode.addSplit(String.valueOf(value), childNode);
         }
 
@@ -132,14 +132,17 @@ public class ID3Utils {
         if (examples == null || examples.isEmpty()) {
             return -1;
         }
+
         int numberOfAttributes = examples.iterator().next().length;
 
         int bestAttribute = -1;
         double bestGain = 0.0;
 
-        // Alle Attribute pruefen aber das Label ueberspringen
+        // Alle Attribute pruefen, aber Label und Animal ID ueberspringen.
         for (int i = 0; i < numberOfAttributes; i++) {
-            if (i == labelIndex) {
+            // Das Label darf nicht als Entscheidungsattribut benutzt werden.
+            // Attribut 0 ist Animal ID und wird nur mitgefuehrt, aber nicht zum Lernen genutzt.
+            if (i == labelIndex || i == 0) {
                 continue;
             }
 
@@ -162,19 +165,14 @@ public class ID3Utils {
      * @return the class name of the dominant class.
      */
     public static String getDominantClass(Collection<Object[]> examples, int labelIndex) {
-
-        if (examples.isEmpty()) {
-            return "Es ist leer";
-        }
-        if (examples==null) {
-            return "Beispiel ist null";
+        if (examples == null || examples.isEmpty()) {
+            return "Nicht bekannt";
         }
 
-        // In dieser Map speichern wir, wie oft jede Klasse vorkommt
-
+        // In dieser Map speichern wir, wie oft jede Klasse vorkommt.
         Map<String, Integer> labelCounts = new HashMap<>();
 
-        // wie oft kommt jede Klasse vor
+        // Klassen zaehlen.
         for (Object[] example : examples) {
             String label = String.valueOf(example[labelIndex]);
 
@@ -188,7 +186,7 @@ public class ID3Utils {
         String mostCommonLabel = "Nicht bekannt";
         int highestCount = -1;
 
-        // Welche Klasse kommt am häufigsten vor
+        // Klasse mit der hoechsten Anzahl bestimmen.
         for (String label : labelCounts.keySet()) {
             int count = labelCounts.get(label);
 
@@ -201,8 +199,6 @@ public class ID3Utils {
         return mostCommonLabel;
     }
 
-
-
     /**
      * Compute the classification accuracy for the given decision tree and the examples.
      *
@@ -211,12 +207,9 @@ public class ID3Utils {
      * @param labelIndex         the index of the label attribute.
      * @return the classification accuracy.
      */
-    public static double getClassificationAccuracy(DecisionTree decisionTree, Collection<Object[]> validationExamples, int labelIndex) {
-
-        if (validationExamples.isEmpty()) {
-            return 0.0;
-        }
-        if (validationExamples==null) {
+    public static double getClassificationAccuracy(DecisionTree decisionTree, Collection<Object[]> validationExamples,
+                                                   int labelIndex) {
+        if (decisionTree == null || validationExamples == null || validationExamples.isEmpty()) {
             return 0.0;
         }
 
@@ -235,31 +228,31 @@ public class ID3Utils {
         return (double) correct / validationExamples.size();
     }
 
-private static boolean allExamplesSameClass(Collection<Object[]> examples, int labelIndex) {
-    String firstLabel = String.valueOf(examples.iterator().next()[labelIndex]);
+    private static boolean allExamplesSameClass(Collection<Object[]> examples, int labelIndex) {
+        String firstLabel = String.valueOf(examples.iterator().next()[labelIndex]);
 
-    // Wenn ein Label anders ist, sind nicht alle gleich
-    for (Object[] example : examples) {
-        String currentLabel = String.valueOf(example[labelIndex]);
+        // Wenn ein Label anders ist, sind nicht alle Beispiele in derselben Klasse.
+        for (Object[] example : examples) {
+            String currentLabel = String.valueOf(example[labelIndex]);
 
-        if (!firstLabel.equals(currentLabel)) {
-            return false;
+            if (!firstLabel.equals(currentLabel)) {
+                return false;
+            }
         }
+
+        return true;
     }
 
-    return true;
+    private static DecisionTreeNode createLeaf(DecisionTreeNode parent, Collection<Object[]> examples, String label) {
+        // Normaler Fall: Blatt unter einem vorhandenen Knoten.
+        if (parent != null) {
+            return new DecisionTreeLeafNode(parent, examples, label);
+        }
+
+        // Sonderfall: Der ganze Baum waere nur ein Blatt.
+        // Da createTree einen DecisionTree zurueckgeben muss, bauen wir eine kleine Baumwurzel.
+        DecisionTree tree = new DecisionTree(-1, examples);
+        tree.addSplit("default", new DecisionTreeLeafNode(tree, examples, label));
+        return tree;
+    }
 }
-
-private static DecisionTreeNode createLeaf(DecisionTreeNode parent, Collection<Object[]> examples, String label) {
-    // Normaler Fall: Blatt unter einem vorhandenen Knoten
-    if (parent != null) {
-        return new DecisionTreeLeafNode(parent, examples, label);
-    }
-
-    // Sonderfall: Der ganze Baum waere nur ein Blatt
-    // Da createTree einen DecisionTree zurueckgeben muss, bauen wir eine kleine Baumwurzel
-    DecisionTree tree = new DecisionTree(-1, examples);
-    tree.addSplit("default", new DecisionTreeLeafNode(tree, examples, label));
-     return tree;
-}
-    }
