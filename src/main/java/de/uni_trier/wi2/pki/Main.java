@@ -21,7 +21,7 @@ public class Main {
     public static void main(String[] args) {
 
         final String DELIMITER = ",";
-        final int LABEL_ATTR_INDEX = 5;
+        final int LABEL_ATTR_INDEX = 3;
         final int NUMBER_OF_BINS = 4;
         final int NUMBER_OF_FOLDS = 5;
 
@@ -40,18 +40,29 @@ public class Main {
         }
 
         // CSV-Zeilen in Object[] umwandeln.
-        // ID3 arbeitet mit Object[].
+        // Wir benutzen nur wenige sinnvolle Spalten.
+// 0 = Animal Type
+// 1 = Sex upon Outcome
+// 2 = Age upon Outcome
+// 3 = Outcome Type -> Label
+        int[] usedColumns = {7, 8, 9, 5};
+
         List<Object[]> dataset = new ArrayList<>();
 
         for (String[] line : parsedLines) {
-            Object[] row = new Object[line.length];
+            // Falls eine Zeile kaputt oder zu kurz ist, ueberspringen wir sie.
+            if (line.length < 12) {
+                continue;
+            }
 
-            for (int i = 0; i < line.length; i++) {
-                row[i] = clean(line[i]);
+            Object[] row = new Object[usedColumns.length];
+
+            for (int i = 0; i < usedColumns.length; i++) {
+                row[i] = clean(line[usedColumns[i]]);
             }
 
             // Zeilen ohne Label werden nicht benutzt.
-            if (LABEL_ATTR_INDEX < row.length && !String.valueOf(row[LABEL_ATTR_INDEX]).isEmpty()) {
+            if (!String.valueOf(row[LABEL_ATTR_INDEX]).isEmpty()) {
                 dataset.add(row);
             }
         }
@@ -141,7 +152,7 @@ public class Main {
 
     private static DecisionTree createTreeWithPruning(List<Object[]> dataset, Integer labelAttributeIndex) {
         if (dataset == null || dataset.size() < 2) {
-            return ID3Utils.createTree(dataset, labelAttributeIndex);
+            return ID3Utils.createTree(dataset, labelAttributeIndex, 6);
         }
 
         // Daten kopieren und mischen, damit die Pruning-Daten zufaellig sind.
@@ -170,10 +181,11 @@ public class Main {
             }
         }
 
-        // Baum nur mit den 80 Prozent Trainingsdaten aufbauen.
-        DecisionTree tree = ID3Utils.createTree(trainingData, labelAttributeIndex);
+        // Baum nur mit den Trainingsdaten bauen.
+        // Die Tiefe wird begrenzt, damit ID3 nicht zu gross/langsam wird.
+        DecisionTree tree = ID3Utils.createTree(trainingData, labelAttributeIndex, 4);
 
-        // Die 20 Prozent werden nur hier fuer Reduced Error Pruning benutzt.
+        // Danach wird mit den Pruning-Daten gepruned.
         ReducedErrorPruner pruner = new ReducedErrorPruner();
         pruner.prune(tree, pruningData, labelAttributeIndex);
 
