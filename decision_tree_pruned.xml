@@ -1,0 +1,1382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecisionTree>
+  <Node attributeIndex="1">
+    <IF value="NULL">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="Unknown">
+      <Node attributeIndex="0">
+        <IF value="Bird">
+          <Node attributeIndex="2">
+            <IF value="5 days">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="8 months">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="2 years">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="3 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="4 weeks">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="6 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="6 months">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="5 months">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="4 months">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="10 years">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="4 days">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="1 month">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="2 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="3 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="1 year">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="5 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="6 days">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="5 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="1 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="3 years">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="1 week">
+              <LeafNode class="Died" />
+            </IF>
+            <IF value="4 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="3 days">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="2 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="Cat">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="Livestock">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="Dog">
+          <Node attributeIndex="2">
+            <IF value="9 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="5 days">
+              <LeafNode class="Died" />
+            </IF>
+            <IF value="2 days">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="2 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="7 months">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="16 years">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="7 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="4 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="14 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="11 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="6 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="4 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="5 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="12 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="1 year">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="5 weeks">
+              <LeafNode class="Disposal" />
+            </IF>
+            <IF value="6 days">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="9 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="1 week">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="4 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="3 days">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="2 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="3 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="6 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="15 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="10 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="4 days">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="1 day">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="1 month">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="13 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="3 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="2 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="5 years">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="1 weeks">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="0 years">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="3 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="11 months">
+              <LeafNode class="Died" />
+            </IF>
+            <IF value="8 years">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="Other">
+          <Node attributeIndex="2">
+            <IF value="9 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="5 days">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="2 days">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="8 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="2 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="-1 years">
+              <LeafNode class="Disposal" />
+            </IF>
+            <IF value="7 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="7 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="4 weeks">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="14 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="6 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="21 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="5 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="4 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="12 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="1 year">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="5 weeks">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="6 days">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="9 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="1 week">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="4 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="3 days">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="2 weeks">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="NULL">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="3 weeks">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="6 years">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="10 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="20 years">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="4 days">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="1 day">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="1 month">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="2 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="3 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="5 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="3 years">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="1 weeks">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="0 years">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="11 months">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="10 months">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="8 years">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Intact Male">
+      <Node attributeIndex="2">
+        <IF value="9 months">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="5 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="2 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="8 months">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="2 years">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="-1 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="7 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="16 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="7 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="4 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="14 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="11 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="6 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="5 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="4 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="19 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="12 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="1 year">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="5 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="6 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="9 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="1 week">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="4 years">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="3 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="2 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="17 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="25 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="3 weeks">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="6 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="15 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="10 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Euthanasia" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="20 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="4 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="1 day">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="1 month">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="13 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="2 months">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="3 months">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="5 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="18 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="3 years">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="1 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="0 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Euthanasia" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="11 months">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="-3 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="10 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="8 years">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Intact Female">
+      <Node attributeIndex="2">
+        <IF value="5 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="9 months">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="2 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="8 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="2 years">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="7 months">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="16 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="7 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="4 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="14 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="11 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="6 months">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="4 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="5 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="-4 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="12 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="1 year">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="5 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="6 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="9 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="1 week">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="4 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="3 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="2 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="17 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="25 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="NULL">
+          <LeafNode class="Euthanasia" />
+        </IF>
+        <IF value="3 weeks">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="6 years">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="30 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="10 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="15 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="20 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="4 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="1 day">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="1 month">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="13 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="2 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="3 months">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="5 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="18 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Euthanasia" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="28 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="3 years">
+          <Node attributeIndex="0">
+            <IF value="Bird">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="0 years">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="1 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="11 months">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="10 months">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Livestock">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="8 years">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Spayed Female">
+      <Node attributeIndex="2">
+        <IF value="9 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="8 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="2 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="-1 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="7 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="16 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="7 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="14 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="11 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="4 weeks">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="6 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="5 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="4 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="19 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="12 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="22 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="1 year">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="9 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="-2 years">
+          <LeafNode class="Rto-Adopt" />
+        </IF>
+        <IF value="4 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="2 weeks">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="17 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="6 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="15 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="10 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="20 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="1 day">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="1 month">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="13 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="3 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="2 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="5 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="18 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="3 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="0 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="1 weeks">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="11 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="23 years">
+          <LeafNode class="Euthanasia" />
+        </IF>
+        <IF value="10 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="8 years">
+          <LeafNode class="Adoption" />
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Neutered Male">
+      <Node attributeIndex="2">
+        <IF value="9 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="2 days">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="8 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="2 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="-1 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="7 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="16 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="7 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Adoption" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="14 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="11 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="6 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="24 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="4 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="5 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="19 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="12 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="1 year">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="5 weeks">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="9 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="4 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="2 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="17 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="NULL">
+          <LeafNode class="Euthanasia" />
+        </IF>
+        <IF value="3 weeks">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="6 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="10 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="20 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="15 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="1 month">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="13 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="3 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="2 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="5 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="18 years">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="3 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="1 weeks">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="0 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="11 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="-3 years">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="10 months">
+          <LeafNode class="Adoption" />
+        </IF>
+        <IF value="8 years">
+          <Node attributeIndex="0">
+            <IF value="Cat">
+              <LeafNode class="Adoption" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Other">
+              <LeafNode class="Return to Owner" />
+            </IF>
+          </Node>
+        </IF>
+      </Node>
+    </IF>
+  </Node>
+</DecisionTree>
