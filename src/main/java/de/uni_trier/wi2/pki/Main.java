@@ -78,7 +78,9 @@ public class Main {
         DecisionTree treeWithoutPruning = CrossValidator.performCrossValidation(
                 dataset,
                 LABEL_ATTR_INDEX,
-                ID3Utils::createTree,
+//                ID3Utils::createTree,
+                (data, label) -> ID3Utils.createTree(data, label, 6),
+
                 NUMBER_OF_FOLDS
         );
 

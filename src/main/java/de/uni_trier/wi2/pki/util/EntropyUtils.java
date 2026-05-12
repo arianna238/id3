@@ -106,27 +106,45 @@ public class EntropyUtils {
             return 0.0;
         }
 
-        Map<Object, Integer> valueCounts = new HashMap<>();
+        Map<Object, Map<Object, Long>> labelCountsByAttributeValue = new HashMap<>();
 
-        // Zaehlen, wie oft jeder Attributwert vorkommt
+        // In einem Durchlauf zaehlen:
+        // Attributwert -> Klasse -> Anzahl
         for (Object[] row : matrix) {
-            Object value = row[attributeIndex];
-            valueCounts.put(value, valueCounts.getOrDefault(value, 0) + 1);
+            Object attributeValue = row[attributeIndex];
+            Object label = row[labelIndex];
+
+            Map<Object, Long> labelCounts = labelCountsByAttributeValue.computeIfAbsent(
+                    attributeValue,
+                    key -> new HashMap<>()
+            );
+
+            labelCounts.put(label, labelCounts.getOrDefault(label, 0L) + 1);
         }
 
         double restEntropy = 0.0;
+        int totalRows = matrix.size();
 
         // Fuer jeden Attributwert die Entropie berechnen und gewichten
-        for (Object value : valueCounts.keySet()) {
-            double entropyForValue = calculateEntropyForAttributeValue(
-                    attributeIndex,
-                    matrix,
-                    value,
-                    labelIndex
-            );
+        for (Map<Object, Long> labelCounts : labelCountsByAttributeValue.values()) {
+            long subsetSize = 0;
 
-            double weight = (double) valueCounts.get(value) / matrix.size();
-            restEntropy += weight * entropyForValue;
+            for (long count : labelCounts.values()) {
+                subsetSize += count;
+            }
+
+            long[] counts = new long[labelCounts.size()];
+            int i = 0;
+
+            for (long count : labelCounts.values()) {
+                counts[i] = count;
+                i++;
+            }
+
+            double subsetEntropy = calculateEntropy(counts);
+            double weight = (double) subsetSize / totalRows;
+
+            restEntropy += weight * subsetEntropy;
         }
 
         return restEntropy;

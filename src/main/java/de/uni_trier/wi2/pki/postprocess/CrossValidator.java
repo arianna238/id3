@@ -66,8 +66,14 @@ public class CrossValidator {
                 }
             }
 
+            //neu
+            System.out.println("Starte Training fuer Fold " + (i + 1));
+
             // Baum mit den Trainingsdaten erstellen
             DecisionTree currentTree = trainFunction.apply(trainData, labelAttribute);
+
+            //neu
+            System.out.println("Training fuer Fold " + (i + 1) + " fertig.");
 
             // Accuracy auf dem aktuellen Test-Fold berechnen
             double accuracy = ID3Utils.getClassificationAccuracy(currentTree, testData, labelAttribute);
@@ -79,6 +85,9 @@ public class CrossValidator {
 
         // Durchschnitt wie in der Vorlesung berechnen
         double accuracyBestModel = accuracySum / numFolds;
+
+        System.out.println("Durchschnittliche Classification Accuracy: " + accuracyBestModel);
+        System.out.println("Trainiere finales Modell mit allen Daten.");
 
         // Die Methode muss einen DecisionTree zurueckgeben.
         // Deshalb trainieren wir am Ende einen Baum mit allen Daten.
