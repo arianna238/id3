@@ -16,14 +16,23 @@ import java.util.List;
 import java.util.Random;
 
 public class Main {
-    private static final String FILE_NAME = "Austin_Animal_Center.csv";
+    private static final String FILE_NAME = "Austin_Animal_Center_test.csv";
+
+    // In der neuen internen Tabelle ist das Label an Position 4.
+    private static final int LABEL_ATTR_INDEX = 4;
+
+    // Anzahl der Bins fuer numerische Attribute.
+    private static final int NUMBER_OF_BINS = 4;
+
+    // Fuer die Aufgabe wird 5-fold cross-validation benutzt.
+    private static final int NUMBER_OF_FOLDS = 5;
+
+    // Begrenzung der Baumtiefe, damit der Baum nicht zu gross wird.
+    private static final int MAX_TREE_DEPTH = 4;
 
     public static void main(String[] args) {
 
         final String DELIMITER = ",";
-        final int LABEL_ATTR_INDEX = 3;
-        final int NUMBER_OF_BINS = 4;
-        final int NUMBER_OF_FOLDS = 5;
 
         // CSV einlesen
         List<String[]> parsedLines;
@@ -34,29 +43,38 @@ public class Main {
             return;
         }
 
+        // Falls keine Daten eingelesen wurden, wird das Programm beendet.
         if (parsedLines == null || parsedLines.isEmpty()) {
             System.out.println("Keine Daten gefunden.");
             return;
         }
 
-        // CSV-Zeilen in Object[] umwandeln.
-        // Wir benutzen nur wenige sinnvolle Spalten.
-// 0 = Animal Type
-// 1 = Sex upon Outcome
-// 2 = Age upon Outcome
-// 3 = Outcome Type -> Label
-        int[] usedColumns = {7, 8, 9, 5};
+        // Wir benutzen diese Spalten aus der originalen CSV:
+        // 0 = Animal ID
+        // 7 = Animal Type
+        // 8 = Sex upon Outcome
+        // 9 = Age upon Outcome
+        // 5 = Outcome Type -> Label
+        int[] usedColumns = {0, 7, 8, 9, 5};
 
+        // Neue interne Reihenfolge:
+        // 0 = Animal ID
+        // 1 = Animal Type
+        // 2 = Sex upon Outcome
+        // 3 = Age upon Outcome
+        // 4 = Outcome Type -> Label
         List<Object[]> dataset = new ArrayList<>();
 
+        // CSV-Zeilen in Object[] umwandeln.
         for (String[] line : parsedLines) {
-            // Falls eine Zeile kaputt oder zu kurz ist, ueberspringen wir sie.
-            if (line.length < 12) {
+            // Wenn eine Zeile zu kurz ist, kann sie nicht benutzt werden.
+            if (line.length < 10) {
                 continue;
             }
 
             Object[] row = new Object[usedColumns.length];
 
+            // Nur die ausgewaehlten Spalten werden uebernommen.
             for (int i = 0; i < usedColumns.length; i++) {
                 row[i] = clean(line[usedColumns[i]]);
             }
@@ -67,18 +85,23 @@ public class Main {
             }
         }
 
+        // Wenn nach der Filterung keine Daten vorhanden sind, abbrechen.
         if (dataset.isEmpty()) {
             System.out.println("Es gibt keine Datensaetze mit gueltigem Label.");
             return;
         }
 
+        System.out.println("Verwendete Datensaetze: " + dataset.size());
+
         // Automatisch erkennen, welche Attribute numerisch sind.
         ArrayList<Boolean> attrIsContinuous = findContinuousAttributes(dataset, LABEL_ATTR_INDEX);
 
         // Aufgabe 1b: numerische Attribute diskretisieren.
+        // Hier wird EqualWidthDiscretization verwendet.
         BinningDiscretizer discretizer = new EqualWidthDiscretization();
 
         for (int i = 0; i < attrIsContinuous.size(); i++) {
+            // Das Label wird nicht diskretisiert.
             if (i != LABEL_ATTR_INDEX && attrIsContinuous.get(i)) {
                 dataset = discretizer.discretize(NUMBER_OF_BINS, dataset, i);
             }
@@ -89,15 +112,11 @@ public class Main {
         DecisionTree treeWithoutPruning = CrossValidator.performCrossValidation(
                 dataset,
                 LABEL_ATTR_INDEX,
-//                ID3Utils::createTree,
-                (data, label) -> ID3Utils.createTree(data, label, 6),
-
+                (data, label) -> ID3Utils.createTree(data, label, MAX_TREE_DEPTH),
                 NUMBER_OF_FOLDS
         );
 
-        // Aufgabe 3a: Cross-Validation mit Reduced Error Pruning.
-        // In createTreeWithPruning werden 20 Prozent der Trainingsdaten
-        // nur fuer das Pruning abgetrennt.
+        // Aufgabe 3: Cross-Validation mit Reduced Error Pruning.
         System.out.println("Cross-Validation mit Pruning:");
         DecisionTree treeWithPruning = CrossValidator.performCrossValidation(
                 dataset,
@@ -106,7 +125,7 @@ public class Main {
                 NUMBER_OF_FOLDS
         );
 
-        // Baeume als XML speichern.
+        // Die beiden gelernten Entscheidungsbaeume als XML speichern.
         try {
             XMLWriter.writeXML("decision_tree.xml", treeWithoutPruning);
             XMLWriter.writeXML("decision_tree_pruned.xml", treeWithPruning);
@@ -122,6 +141,7 @@ public class Main {
         int numberOfAttributes = dataset.get(0).length;
 
         for (int i = 0; i < numberOfAttributes; i++) {
+            // Das Label wird nie als kontinuierliches Attribut behandelt.
             if (i == labelIndex) {
                 result.add(false);
             } else {
@@ -152,7 +172,7 @@ public class Main {
 
     private static DecisionTree createTreeWithPruning(List<Object[]> dataset, Integer labelAttributeIndex) {
         if (dataset == null || dataset.size() < 2) {
-            return ID3Utils.createTree(dataset, labelAttributeIndex, 6);
+            return ID3Utils.createTree(dataset, labelAttributeIndex, MAX_TREE_DEPTH);
         }
 
         // Daten kopieren und mischen, damit die Pruning-Daten zufaellig sind.
@@ -173,6 +193,7 @@ public class Main {
         List<Object[]> trainingData = new ArrayList<>();
         List<Object[]> pruningData = new ArrayList<>();
 
+        // Aufteilen in Trainingsdaten und Pruning-Daten.
         for (int i = 0; i < shuffledDataset.size(); i++) {
             if (i < pruningSize) {
                 pruningData.add(shuffledDataset.get(i));
@@ -182,8 +203,7 @@ public class Main {
         }
 
         // Baum nur mit den Trainingsdaten bauen.
-        // Die Tiefe wird begrenzt, damit ID3 nicht zu gross/langsam wird.
-        DecisionTree tree = ID3Utils.createTree(trainingData, labelAttributeIndex, 4);
+        DecisionTree tree = ID3Utils.createTree(trainingData, labelAttributeIndex, MAX_TREE_DEPTH);
 
         // Danach wird mit den Pruning-Daten gepruned.
         ReducedErrorPruner pruner = new ReducedErrorPruner();
@@ -197,6 +217,7 @@ public class Main {
             return "";
         }
 
+        // Anfuehrungszeichen entfernen und Leerzeichen am Anfang/Ende loeschen.
         return value.replace("\"", "").trim();
     }
 }
