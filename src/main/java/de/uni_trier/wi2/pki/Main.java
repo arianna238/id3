@@ -274,5 +274,9 @@ public class Main {
         }
 
         return "0";
+
+        // Anfuehrungszeichen entfernen und Leerzeichen am Anfang/Ende loeschen.
+        return value.replace("\"", "").trim();
+
     }
 }
