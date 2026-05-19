@@ -15,6 +15,82 @@
     </IF>
     <IF value="Neutered Male">
       <LeafNode class="Return to Owner" />
+
+  <Node attributeIndex="1">
+    <IF value="Bat Mix">
+      <LeafNode class="Died" />
+    </IF>
+    <IF value="Chihuahua Shorthair Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="American Pit Bull Terrier Mix">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="Silkie Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Basset Hound Mix">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="Shih Tzu Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Domestic Longhair Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Chihuahua Shorthair">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Pekingese Mix">
+      <LeafNode class="Adoption" />
+    </IF>
+    <IF value="Black Mouth Cur Mix">
+      <LeafNode class="Adoption" />
+    </IF>
+    <IF value="Raccoon">
+      <LeafNode class="Euthanasia" />
+    </IF>
+    <IF value="Domestic Shorthair Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Labrador Retriever Mix">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="Turtle Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Golden Retriever/Labrador Retriever">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Catbird Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Parakeet Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Bantam Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Mouse Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Pit Bull Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Russian Blue Mix">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="Havanese Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Chicken Mix">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Duck">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Grackle Mix">
+      <LeafNode class="Transfer" />
     </IF>
   </Node>
 </DecisionTree>
