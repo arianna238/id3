@@ -1,32 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DecisionTree>
-  <Node attributeIndex="5">
-    <IF value="Month_07">
+  <Node attributeIndex="2">
+    <IF value="Unknown">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Month_08">
+    <IF value="Intact Male">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Month_06">
+    <IF value="Spayed Female">
+      <LeafNode class="Adoption" />
+    </IF>
+    <IF value="Intact Female">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Month_03">
+    <IF value="Neutered Male">
       <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="Month_04">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="Month_01">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="Month_12">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="Month_02">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="Month_09">
-      <LeafNode class="Transfer" />
     </IF>
   </Node>
 </DecisionTree>
