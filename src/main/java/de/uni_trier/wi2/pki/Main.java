@@ -18,8 +18,8 @@ import java.util.Random;
 public class Main {
     private static final String FILE_NAME = "Austin_Animal_Center_test.csv";
 
-    // In der neuen internen Tabelle ist das Label an Position 5.
-    private static final int LABEL_ATTR_INDEX = 5;
+    // In der neuen internen Tabelle ist das Label an Position 4.
+    private static final int LABEL_ATTR_INDEX = 4;
 
     // Anzahl der Bins fuer numerische Attribute.
     private static final int NUMBER_OF_BINS = 4;
@@ -53,20 +53,18 @@ public class Main {
         // 10 = Breed
         // 11 = Color
         // 7  = Animal Type
-        // 8  = Sex upon Outcome
         // 9  = Age upon Outcome
         // 5  = Outcome Type -> Label
         //
-        // Animal ID wird nicht benutzt, weil sie fuer ID3 kein sinnvolles Merkmal ist.
-        int[] usedColumns = {10, 11, 7, 8, 9, 5};
+        // Animal ID, Name, DateTime und Geschlecht werden nicht benutzt.
+        int[] usedColumns = {10, 11, 7, 9, 5};
 
         // Neue interne Reihenfolge:
         // 0 = Breed als Mix oder Pure
         // 1 = Color als Einfarbig/Zweifarbig/Mehrfarbig
         // 2 = Animal Type
-        // 3 = Sex upon Outcome
-        // 4 = Age upon Outcome
-        // 5 = Outcome Type -> Label
+        // 3 = Age upon Outcome
+        // 4 = Outcome Type -> Label
         List<Object[]> dataset = new ArrayList<>();
 
         // CSV-Zeilen in Object[] umwandeln.
@@ -91,9 +89,9 @@ public class Main {
             // Aus vielen Farben wird Einfarbig, Zweifarbig oder Mehrfarbig gemacht.
             row[1] = colorToClass(String.valueOf(row[1]));
 
-            // Age upon Outcome steht intern an Position 4.
+            // Age upon Outcome steht intern an Position 3.
             // Werte wie "2 years", "3 months" oder "1 week" werden in Tage umgerechnet.
-            row[4] = ageToDays(String.valueOf(row[4]));
+            row[3] = ageToDays(String.valueOf(row[3]));
 
             // Zeilen ohne Label werden nicht benutzt.
             if (!String.valueOf(row[LABEL_ATTR_INDEX]).isEmpty()) {
@@ -315,9 +313,5 @@ public class Main {
         }
 
         return "0";
-
-        // Anfuehrungszeichen entfernen und Leerzeichen am Anfang/Ende loeschen.
-        return value.replace("\"", "").trim();
-
     }
 }

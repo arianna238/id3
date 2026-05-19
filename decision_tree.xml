@@ -1,76 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DecisionTree>
-  <Node attributeIndex="3">
-    <IF value="Unknown">
-      <Node attributeIndex="2">
-        <IF value="Bird">
-          <LeafNode class="Transfer" />
-        </IF>
-        <IF value="Other">
-          <Node attributeIndex="1">
-            <IF value="Einfarbig">
-              <LeafNode class="Died" />
-            </IF>
-            <IF value="Zweifarbig">
-              <LeafNode class="Transfer" />
-            </IF>
-          </Node>
-        </IF>
-      </Node>
-    </IF>
-    <IF value="Intact Male">
+  <Node attributeIndex="2">
+    <IF value="Bird">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Spayed Female">
-      <Node attributeIndex="4">
-        <IF value="bin_3">
-          <LeafNode class="Return to Owner" />
-        </IF>
-        <IF value="bin_0">
-          <Node attributeIndex="1">
-            <IF value="Einfarbig">
-              <LeafNode class="Transfer" />
-            </IF>
-            <IF value="Zweifarbig">
-              <LeafNode class="Transfer" />
-            </IF>
-          </Node>
-        </IF>
-      </Node>
-    </IF>
-    <IF value="Intact Female">
-      <Node attributeIndex="2">
-        <IF value="Cat">
+    <IF value="Cat">
+      <Node attributeIndex="1">
+        <IF value="Einfarbig">
           <LeafNode class="Transfer" />
         </IF>
-        <IF value="Dog">
-          <Node attributeIndex="1">
-            <IF value="Einfarbig">
-              <LeafNode class="Adoption" />
-            </IF>
-            <IF value="Zweifarbig">
-              <LeafNode class="Transfer" />
-            </IF>
-          </Node>
+        <IF value="Zweifarbig">
+          <LeafNode class="Transfer" />
         </IF>
       </Node>
     </IF>
-    <IF value="Neutered Male">
-      <Node attributeIndex="4">
+    <IF value="Dog">
+      <Node attributeIndex="3">
         <IF value="bin_3">
           <LeafNode class="Return to Owner" />
         </IF>
         <IF value="bin_0">
-          <Node attributeIndex="2">
-            <IF value="Cat">
-              <LeafNode class="Return to Owner" />
+          <Node attributeIndex="1">
+            <IF value="Einfarbig">
+              <LeafNode class="Transfer" />
             </IF>
-            <IF value="Dog">
+            <IF value="Zweifarbig">
               <LeafNode class="Transfer" />
             </IF>
           </Node>
         </IF>
         <IF value="bin_1">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Other">
+      <Node attributeIndex="1">
+        <IF value="Einfarbig">
+          <LeafNode class="Died" />
+        </IF>
+        <IF value="Zweifarbig">
           <LeafNode class="Transfer" />
         </IF>
       </Node>
