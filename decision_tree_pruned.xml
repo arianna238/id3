@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DecisionTree>
-  <Node attributeIndex="2">
+  <Node attributeIndex="3">
     <IF value="Unknown">
       <LeafNode class="Transfer" />
     </IF>
