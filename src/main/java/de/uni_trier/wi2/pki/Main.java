@@ -212,6 +212,45 @@ public class Main {
         return tree;
     }
 
+    private static String convertAgeToDays(String ageValue) {
+        ageValue = clean(ageValue).toLowerCase();
+
+        if (ageValue.isEmpty()) {
+            return "";
+        }
+
+        String[] parts = ageValue.split(" ");
+
+        if (parts.length < 2) {
+            return "";
+        }
+
+        int number;
+
+        try {
+            number = Integer.parseInt(parts[0]);
+        } catch (NumberFormatException e) {
+            return "";
+        }
+
+        String unit = parts[1];
+        int days;
+
+        if (unit.startsWith("day")) {
+            days = number;
+        } else if (unit.startsWith("week")) {
+            days = number * 7;
+        } else if (unit.startsWith("month")) {
+            days = number * 30;
+        } else if (unit.startsWith("year")) {
+            days = number * 365;
+        } else {
+            return "";
+        }
+
+        return String.valueOf(days);
+    }
+
     private static String clean(String value) {
         if (value == null) {
             return "";
@@ -220,4 +259,5 @@ public class Main {
         // Anfuehrungszeichen entfernen und Leerzeichen am Anfang/Ende loeschen.
         return value.replace("\"", "").trim();
     }
+
 }

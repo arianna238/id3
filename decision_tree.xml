@@ -1,104 +1,151 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DecisionTree>
-  <Node attributeIndex="1">
-    <IF value="Cocker Spaniel Mix">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="Bat Mix">
-      <LeafNode class="Died" />
-    </IF>
-    <IF value="Chihuahua Shorthair Mix">
+  <Node attributeIndex="0">
+    <IF value="A554865">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="American Pit Bull Terrier Mix">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="Silkie Mix">
+    <IF value="A694447">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Basset Hound Mix">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="Shih Tzu Mix">
+    <IF value="A694566">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Domestic Longhair Mix">
+    <IF value="A696346">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Lizard Mix">
+    <IF value="A694289">
       <LeafNode class="Return to Owner" />
     </IF>
-    <IF value="Chihuahua Shorthair">
-      <Node attributeIndex="2">
-        <IF value="Tan">
-          <LeafNode class="Return to Owner" />
-        </IF>
-        <IF value="Sable">
-          <LeafNode class="Adoption" />
-        </IF>
-        <IF value="White">
-          <LeafNode class="Transfer" />
-        </IF>
-      </Node>
+    <IF value="A697599">
+      <LeafNode class="Transfer" />
     </IF>
-    <IF value="Pekingese Mix">
+    <IF value="A693750">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A698568">
       <LeafNode class="Adoption" />
     </IF>
-    <IF value="Raccoon">
+    <IF value="A694726">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A680858">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A680859">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A680857">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A668305">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A680855">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A695070">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="A695071">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A683090">
+      <LeafNode class="Adoption" />
+    </IF>
+    <IF value="A694136">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="A696953">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="A693369">
+      <LeafNode class="Adoption" />
+    </IF>
+    <IF value="A694454">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A699665">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A675999">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A673335">
       <LeafNode class="Euthanasia" />
     </IF>
-    <IF value="Black Mouth Cur Mix">
-      <LeafNode class="Adoption" />
-    </IF>
-    <IF value="Domestic Shorthair Mix">
+    <IF value="A680861">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Turtle Mix">
+    <IF value="A680862">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Labrador Retriever Mix">
+    <IF value="A680860">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A683693">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A604679">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A694592">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A680863">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A694191">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A696368">
       <LeafNode class="Return to Owner" />
     </IF>
-    <IF value="Golden Retriever/Labrador Retriever">
+    <IF value="A695037">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Shiba Inu Mix">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="Catbird Mix">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="Rat Terrier Mix">
+    <IF value="A699599">
       <LeafNode class="Return to Owner" />
     </IF>
-    <IF value="Miniature Pinscher">
+    <IF value="A693975">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Parakeet Mix">
+    <IF value="A687621">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Bantam Mix">
+    <IF value="A687622">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Mouse Mix">
+    <IF value="A688000">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Pit Bull Mix">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="Russian Blue Mix">
+    <IF value="A696733">
       <LeafNode class="Return to Owner" />
     </IF>
-    <IF value="Havanese Mix">
+    <IF value="A694113">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Duck">
+    <IF value="A686222">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Chicken Mix">
+    <IF value="A688001">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="Grackle Mix">
+    <IF value="A688002">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A697223">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="A683591">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="A699447">
+      <LeafNode class="Died" />
+    </IF>
+    <IF value="A699601">
+      <LeafNode class="Return to Owner" />
+    </IF>
+    <IF value="A699767">
       <LeafNode class="Transfer" />
     </IF>
   </Node>
