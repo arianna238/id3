@@ -50,17 +50,19 @@ public class Main {
         }
 
         // Wir benutzen diese Spalten aus der originalen CSV:
-        // 0 = Animal ID
-        // 7 = Animal Type
-        // 8 = Sex upon Outcome
-        // 9 = Age upon Outcome
-        // 5 = Outcome Type -> Label
-        int[] usedColumns = {0, 7, 8, 9, 5};
+        // 10 = Breed
+        // 11 = Color
+        // 7  = Animal Type
+        // 9  = Age upon Outcome
+        // 5  = Outcome Type -> Label
+        //
+        // Animal ID, Name, DateTime und Geschlecht werden nicht benutzt.
+        int[] usedColumns = {10, 11, 7, 9, 5};
 
         // Neue interne Reihenfolge:
-        // 0 = Animal ID
-        // 1 = Animal Type
-        // 2 = Sex upon Outcome
+        // 0 = Breed als Mix oder Pure
+        // 1 = Color als Einfarbig/Zweifarbig/Mehrfarbig
+        // 2 = Animal Type
         // 3 = Age upon Outcome
         // 4 = Outcome Type -> Label
         List<Object[]> dataset = new ArrayList<>();
@@ -68,7 +70,7 @@ public class Main {
         // CSV-Zeilen in Object[] umwandeln.
         for (String[] line : parsedLines) {
             // Wenn eine Zeile zu kurz ist, kann sie nicht benutzt werden.
-            if (line.length < 10) {
+            if (line.length < 12) {
                 continue;
             }
 
@@ -79,12 +81,20 @@ public class Main {
                 row[i] = clean(line[usedColumns[i]]);
             }
 
+            // Breed steht intern an Position 0.
+            // Aus vielen Rassen wird nur Mix oder Pure gemacht.
+            row[0] = simplifyBreed(String.valueOf(row[0]));
+
+            // Color steht intern an Position 1.
+            // Aus vielen Farben wird Einfarbig, Zweifarbig oder Mehrfarbig gemacht.
+            row[1] = colorToClass(String.valueOf(row[1]));
+
             // Age upon Outcome steht intern an Position 3.
             // Werte wie "2 years", "3 months" oder "1 week" werden in Tage umgerechnet.
             row[3] = ageToDays(String.valueOf(row[3]));
 
             // Zeilen ohne Label werden nicht benutzt.
-            if (!String.valueOf(row[LABEL_ATTR_INDEX]).equals("Unknown")) {
+            if (!String.valueOf(row[LABEL_ATTR_INDEX]).isEmpty()) {
                 dataset.add(row);
             }
         }
@@ -160,7 +170,7 @@ public class Main {
         for (Object[] row : dataset) {
             String value = String.valueOf(row[attributeIndex]);
 
-            if (value.isEmpty() || value.equals("Unknown")) {
+            if (value.isEmpty()) {
                 return false;
             }
 
@@ -257,26 +267,55 @@ public class Main {
 
     private static String clean(String value) {
         if (value == null) {
-            return "Unknown";
+            return "";
         }
 
         // Anfuehrungszeichen entfernen und Leerzeichen am Anfang/Ende loeschen.
         value = value.replace("\"", "").trim();
 
-        if (value.isEmpty()
-                || value.equalsIgnoreCase("null")
+        if (value.equalsIgnoreCase("null")
                 || value.equalsIgnoreCase("<null>")
                 || value.equals("?")) {
-            return "Unknown";
+            return "";
         }
 
         return value;
     }
 
+    private static String simplifyBreed(String breed) {
+        breed = clean(breed).toLowerCase();
+
+        if (breed.contains("mix")) {
+            return "Mix";
+        }
+
+        return "Pure";
+    }
+
+    private static String colorToClass(String colorValue) {
+        colorValue = clean(colorValue);
+
+        if (colorValue.isEmpty()) {
+            return "Unbekannt";
+        }
+
+        String[] colors = colorValue.split("/");
+
+        if (colors.length == 1) {
+            return "Einfarbig";
+        }
+
+        if (colors.length == 2) {
+            return "Zweifarbig";
+        }
+
+        return "Mehrfarbig";
+    }
+
     private static String ageToDays(String value) {
         value = clean(value).toLowerCase();
 
-        if (value.equals("unknown")) {
+        if (value.isEmpty()) {
             return "0";
         }
 

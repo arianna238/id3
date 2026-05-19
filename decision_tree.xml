@@ -1,152 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DecisionTree>
-  <Node attributeIndex="0">
-    <IF value="A554865">
+  <Node attributeIndex="2">
+    <IF value="Bird">
       <LeafNode class="Transfer" />
     </IF>
-    <IF value="A694447">
-      <LeafNode class="Transfer" />
+    <IF value="Cat">
+      <Node attributeIndex="1">
+        <IF value="Einfarbig">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="Zweifarbig">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
     </IF>
-    <IF value="A694566">
-      <LeafNode class="Transfer" />
+    <IF value="Dog">
+      <Node attributeIndex="3">
+        <IF value="bin_3">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="bin_0">
+          <Node attributeIndex="1">
+            <IF value="Einfarbig">
+              <LeafNode class="Transfer" />
+            </IF>
+            <IF value="Zweifarbig">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="bin_1">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
     </IF>
-    <IF value="A696346">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A694289">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A697599">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A693750">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A698568">
-      <LeafNode class="Adoption" />
-    </IF>
-    <IF value="A694726">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A680858">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A680859">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A680857">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A668305">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A680855">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A695070">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A695071">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A683090">
-      <LeafNode class="Adoption" />
-    </IF>
-    <IF value="A694136">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A696953">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A693369">
-      <LeafNode class="Adoption" />
-    </IF>
-    <IF value="A694454">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A699665">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A675999">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A673335">
-      <LeafNode class="Euthanasia" />
-    </IF>
-    <IF value="A680861">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A680862">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A680860">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A683693">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A604679">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A694592">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A680863">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A694191">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A696368">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A695037">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A699599">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A693975">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A687621">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A687622">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A688000">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A696733">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A694113">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A686222">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A688001">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A688002">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A697223">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A683591">
-      <LeafNode class="Transfer" />
-    </IF>
-    <IF value="A699447">
-      <LeafNode class="Died" />
-    </IF>
-    <IF value="A699601">
-      <LeafNode class="Return to Owner" />
-    </IF>
-    <IF value="A699767">
-      <LeafNode class="Transfer" />
+    <IF value="Other">
+      <Node attributeIndex="1">
+        <IF value="Einfarbig">
+          <LeafNode class="Died" />
+        </IF>
+        <IF value="Zweifarbig">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
     </IF>
   </Node>
 </DecisionTree>
