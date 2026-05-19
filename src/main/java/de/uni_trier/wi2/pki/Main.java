@@ -79,8 +79,12 @@ public class Main {
                 row[i] = clean(line[usedColumns[i]]);
             }
 
+            // Age upon Outcome steht intern an Position 3.
+            // Werte wie "2 years", "3 months" oder "1 week" werden in Tage umgerechnet.
+            row[3] = ageToDays(String.valueOf(row[3]));
+
             // Zeilen ohne Label werden nicht benutzt.
-            if (!String.valueOf(row[LABEL_ATTR_INDEX]).isEmpty()) {
+            if (!String.valueOf(row[LABEL_ATTR_INDEX]).equals("Unknown")) {
                 dataset.add(row);
             }
         }
@@ -156,7 +160,7 @@ public class Main {
         for (Object[] row : dataset) {
             String value = String.valueOf(row[attributeIndex]);
 
-            if (value.isEmpty()) {
+            if (value.isEmpty() || value.equals("Unknown")) {
                 return false;
             }
 
@@ -253,11 +257,62 @@ public class Main {
 
     private static String clean(String value) {
         if (value == null) {
-            return "";
+            return "Unknown";
         }
 
         // Anfuehrungszeichen entfernen und Leerzeichen am Anfang/Ende loeschen.
-        return value.replace("\"", "").trim();
+        value = value.replace("\"", "").trim();
+
+        if (value.isEmpty()
+                || value.equalsIgnoreCase("null")
+                || value.equalsIgnoreCase("<null>")
+                || value.equals("?")) {
+            return "Unknown";
+        }
+
+        return value;
+    }
+
+    private static String ageToDays(String value) {
+        value = clean(value).toLowerCase();
+
+        if (value.equals("unknown")) {
+            return "0";
+        }
+
+        String[] parts = value.split(" ");
+
+        if (parts.length < 2) {
+            return "0";
+        }
+
+        int number;
+
+        try {
+            number = Integer.parseInt(parts[0]);
+        } catch (NumberFormatException e) {
+            return "0";
+        }
+
+        String unit = parts[1];
+
+        if (unit.startsWith("day")) {
+            return String.valueOf(number);
+        }
+
+        if (unit.startsWith("week")) {
+            return String.valueOf(number * 7);
+        }
+
+        if (unit.startsWith("month")) {
+            return String.valueOf(number * 30);
+        }
+
+        if (unit.startsWith("year")) {
+            return String.valueOf(number * 365);
+        }
+
+        return "0";
     }
 
 }
