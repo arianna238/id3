@@ -1,5 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DecisionTree>
+
+  <Node attributeIndex="2">
+    <IF value="Unknown">
+      <Node attributeIndex="1">
+        <IF value="Bird">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="Other">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Intact Male">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Spayed Female">
+      <Node attributeIndex="3">
+        <IF value="bin_3">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="bin_0">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Intact Female">
+      <Node attributeIndex="1">
+        <IF value="Cat">
+          <LeafNode class="Transfer" />
+        </IF>
+        <IF value="Dog">
+          <LeafNode class="Transfer" />
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Neutered Male">
+      <Node attributeIndex="3">
+        <IF value="bin_3">
+          <LeafNode class="Return to Owner" />
+        </IF>
+        <IF value="bin_0">
+          <Node attributeIndex="1">
+            <IF value="Cat">
+              <LeafNode class="Return to Owner" />
+            </IF>
+            <IF value="Dog">
+              <LeafNode class="Transfer" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="bin_1">
+          <LeafNode class="Transfer" />
+        </IF>
+
   <Node attributeIndex="1">
     <IF value="Cocker Spaniel Mix">
       <LeafNode class="Return to Owner" />
@@ -39,6 +93,7 @@
         <IF value="White">
           <LeafNode class="Transfer" />
         </IF>
+
       </Node>
     </IF>
     <IF value="Pekingese Mix">

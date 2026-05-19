@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <DecisionTree>
+  <Node attributeIndex="2">
+    <IF value="Unknown">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Intact Male">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Spayed Female">
+      <LeafNode class="Adoption" />
+    </IF>
+    <IF value="Intact Female">
+      <LeafNode class="Transfer" />
+    </IF>
+    <IF value="Neutered Male">
+      <LeafNode class="Return to Owner" />
+
   <Node attributeIndex="1">
     <IF value="Bat Mix">
       <LeafNode class="Died" />
