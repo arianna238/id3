@@ -2,47 +2,33 @@
 <DecisionTree>
   <Node attributeIndex="2">
     <IF value="Bird">
-      <LeafNode class="Transfer" />
+      <LeafNode class="False" />
     </IF>
     <IF value="Cat">
-      <Node attributeIndex="1">
-        <IF value="Einfarbig">
-          <LeafNode class="Transfer" />
-        </IF>
-        <IF value="Zweifarbig">
-          <LeafNode class="Transfer" />
-        </IF>
-      </Node>
+      <LeafNode class="False" />
     </IF>
     <IF value="Dog">
       <Node attributeIndex="3">
         <IF value="bin_3">
-          <LeafNode class="Return to Owner" />
+          <LeafNode class="False" />
         </IF>
         <IF value="bin_0">
           <Node attributeIndex="1">
             <IF value="Einfarbig">
-              <LeafNode class="Transfer" />
+              <LeafNode class="False" />
             </IF>
             <IF value="Zweifarbig">
-              <LeafNode class="Transfer" />
+              <LeafNode class="False" />
             </IF>
           </Node>
         </IF>
         <IF value="bin_1">
-          <LeafNode class="Transfer" />
+          <LeafNode class="False" />
         </IF>
       </Node>
     </IF>
     <IF value="Other">
-      <Node attributeIndex="1">
-        <IF value="Einfarbig">
-          <LeafNode class="Died" />
-        </IF>
-        <IF value="Zweifarbig">
-          <LeafNode class="Transfer" />
-        </IF>
-      </Node>
+      <LeafNode class="False" />
     </IF>
   </Node>
 </DecisionTree>
