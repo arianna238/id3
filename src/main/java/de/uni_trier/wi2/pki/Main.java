@@ -27,7 +27,7 @@ public class Main {
     // Fuer die Aufgabe wird 5-fold cross-validation benutzt.
     private static final int NUMBER_OF_FOLDS = 5;
 
-    // Begrenzung der Baumtiefe, damit der Baum nicht zu gross wird.
+    // Begrenzung der Baumtiefe, damit der Baum nicht zu gross wird und
     private static final int MAX_TREE_DEPTH = 4;
 
     public static void main(String[] args) {
@@ -39,14 +39,12 @@ public class Main {
         try {
             parsedLines = CSVReader.readCsvToArray("target/classes/" + FILE_NAME, DELIMITER, true);
         } catch (IOException e) {
-            e.printStackTrace();
-            return;
+            System.out.println("File kann nicht gelesen werden"+e.getMessage());
         }
 
         // Falls keine Daten eingelesen wurden, wird das Programm beendet.
         if (parsedLines == null || parsedLines.isEmpty()) {
             System.out.println("Keine Daten gefunden.");
-            return;
         }
 
         // Wir benutzen diese Spalten aus der originalen CSV:
@@ -63,8 +61,8 @@ public class Main {
         // 0 = Breed als Mix oder Pure
         // 1 = Color als Einfarbig/Zweifarbig/Mehrfarbig
         // 2 = Animal Type
-        // 3 = Age upon Outcome
-        // 4 = Outcome Type -> Label
+        // 3 = Age upon Outcome in Bins
+        // 4 = AdoptedYesNo-> Label
         List<Object[]> dataset = new ArrayList<>();
 
         // CSV-Zeilen in Object[] umwandeln.
@@ -93,19 +91,24 @@ public class Main {
             // Werte wie "2 years", "3 months" oder "1 week" werden in Tage umgerechnet.
             row[3] = ageToDays(String.valueOf(row[3]));
 
-            // Zeilen ohne Label werden nicht benutzt.
-            if (!String.valueOf(row[LABEL_ATTR_INDEX]).isEmpty()) {
-                dataset.add(row);
-            }
-        }
+            // Daraus machen wir unser binaeres Label AdoptedYesNo.
+            String outcomeType = String.valueOf(row[LABEL_ATTR_INDEX]);
 
+            // Zeilen ohne Label werden nicht benutzt.
+            if (outcomeType.isEmpty()) {
+                continue;
+            }
+
+            // Adoption = true, alles andere = false.
+            row[LABEL_ATTR_INDEX] = adoptedYesNo(outcomeType);
+
+            dataset.add(row);
+        }
         // Wenn nach der Filterung keine Daten vorhanden sind, abbrechen.
         if (dataset.isEmpty()) {
-            System.out.println("Es gibt keine Datensaetze mit gueltigem Label.");
+            System.out.println("Es gibt keine Datensaetze");
             return;
         }
-
-        System.out.println("Verwendete Datensaetze: " + dataset.size());
 
         // Automatisch erkennen, welche Attribute numerisch sind.
         ArrayList<Boolean> attrIsContinuous = findContinuousAttributes(dataset, LABEL_ATTR_INDEX);
@@ -265,12 +268,7 @@ public class Main {
         if (colors.length == 1) {
             return "Einfarbig";
         }
-
-        if (colors.length == 2) {
             return "Zweifarbig";
-        }
-
-        return "Mehrfarbig";
     }
 
     private static String ageToDays(String value) {
@@ -313,5 +311,14 @@ public class Main {
         }
 
         return "0";
+    }
+
+    private static String adoptedYesNo(String outcomeType){
+        outcomeType= clean(outcomeType);
+
+        if(outcomeType.equalsIgnoreCase("Adoption")){
+            return "True";
+        }
+        return "False";
     }
 }

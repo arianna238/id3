@@ -2,26 +2,16 @@
 <DecisionTree>
   <Node attributeIndex="2">
     <IF value="Bird">
-      <LeafNode class="Transfer" />
+      <LeafNode class="False" />
     </IF>
     <IF value="Cat">
-      <LeafNode class="Transfer" />
+      <LeafNode class="False" />
     </IF>
     <IF value="Dog">
-      <Node attributeIndex="3">
-        <IF value="bin_3">
-          <LeafNode class="Return to Owner" />
-        </IF>
-        <IF value="bin_0">
-          <LeafNode class="Transfer" />
-        </IF>
-        <IF value="bin_1">
-          <LeafNode class="Transfer" />
-        </IF>
-      </Node>
+      <LeafNode class="False" />
     </IF>
     <IF value="Other">
-      <LeafNode class="Transfer" />
+      <LeafNode class="False" />
     </IF>
   </Node>
 </DecisionTree>
