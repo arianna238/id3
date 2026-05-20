@@ -268,12 +268,7 @@ public class Main {
         if (colors.length == 1) {
             return "Einfarbig";
         }
-
-        if (colors.length == 2) {
             return "Zweifarbig";
-        }
-
-        return "Mehrfarbig";
     }
 
     private static String ageToDays(String value) {
