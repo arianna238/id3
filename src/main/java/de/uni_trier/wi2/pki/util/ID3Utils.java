@@ -51,7 +51,7 @@ public class ID3Utils {
         // Die haeufigste Klasse merken wir uns, falls spaeter ein Blatt gebraucht wird.
         String dominantClass = getDominantClass(examples, labelIndex);
 
-        // Fall aus dem Pseudocode: Alle Beispiele gehoeren zur selben Klasse.
+        // Wenn alle Beispiele dieselbe Klasse haben, wird ein Blatt erstellt.
         if (allExamplesSameClass(examples, labelIndex)) {
             return createLeaf(parent, examples, dominantClass);
         }
@@ -61,7 +61,7 @@ public class ID3Utils {
             return createLeaf(parent, examples, dominantClass);
         }
 
-        // Effizientes Attribut mit Information Gain auswaehlen.
+        // Bestes Attribut mit Information Gain suchen.
         int bestAttribute = selectEfficientAttribute(examples, labelIndex);
 
         // Falls kein Attribut mehr sinnvoll ist, erstellen wir ein Blatt.
@@ -114,7 +114,6 @@ public class ID3Utils {
                     currentNode
             );
 
-            // Kante wird mit dem Attributwert beschriftet.
             currentNode.addSplit(String.valueOf(value), childNode);
         }
 
@@ -138,11 +137,11 @@ public class ID3Utils {
         int bestAttribute = -1;
         double bestGain = 0.0;
 
-        // Alle Attribute pruefen, aber Label und Animal ID ueberspringen.
+        // Alle Attribute pruefen, aber das Label ueberspringen.
+        // Wichtig: Keine feste Spalte wie 0 ueberspringen,
+        // weil andere Datensaetze andere Spaltenpositionen haben koennen.
         for (int i = 0; i < numberOfAttributes; i++) {
-            // Das Label darf nicht als Entscheidungsattribut benutzt werden.
-            // Attribut 0 ist Animal ID und wird nur mitgefuehrt, aber nicht zum Lernen genutzt.
-            if (i == labelIndex || i == 0) {
+            if (i == labelIndex) {
                 continue;
             }
 
@@ -169,10 +168,9 @@ public class ID3Utils {
             return "Nicht bekannt";
         }
 
-        // In dieser Map speichern wir, wie oft jede Klasse vorkommt.
         Map<String, Integer> labelCounts = new HashMap<>();
 
-        // Klassen zaehlen.
+        // Klassen zaehlen. Das funktioniert auch mit mehr als zwei Klassen.
         for (Object[] example : examples) {
             String label = String.valueOf(example[labelIndex]);
 
@@ -231,7 +229,6 @@ public class ID3Utils {
     private static boolean allExamplesSameClass(Collection<Object[]> examples, int labelIndex) {
         String firstLabel = String.valueOf(examples.iterator().next()[labelIndex]);
 
-        // Wenn ein Label anders ist, sind nicht alle Beispiele in derselben Klasse.
         for (Object[] example : examples) {
             String currentLabel = String.valueOf(example[labelIndex]);
 
@@ -244,13 +241,11 @@ public class ID3Utils {
     }
 
     private static DecisionTreeNode createLeaf(DecisionTreeNode parent, Collection<Object[]> examples, String label) {
-        // Normaler Fall: Blatt unter einem vorhandenen Knoten.
         if (parent != null) {
             return new DecisionTreeLeafNode(parent, examples, label);
         }
 
         // Sonderfall: Der ganze Baum waere nur ein Blatt.
-        // Da createTree einen DecisionTree zurueckgeben muss, bauen wir eine kleine Baumwurzel.
         DecisionTree tree = new DecisionTree(-1, examples);
         tree.addSplit("default", new DecisionTreeLeafNode(tree, examples, label));
         return tree;

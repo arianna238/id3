@@ -40,11 +40,13 @@ public class Main {
             parsedLines = CSVReader.readCsvToArray("target/classes/" + FILE_NAME, DELIMITER, true);
         } catch (IOException e) {
             System.out.println("File kann nicht gelesen werden"+e.getMessage());
+            return;
         }
 
         // Falls keine Daten eingelesen wurden, wird das Programm beendet.
         if (parsedLines == null || parsedLines.isEmpty()) {
             System.out.println("Keine Daten gefunden.");
+            return;
         }
 
         // Wir benutzen diese Spalten aus der originalen CSV:
@@ -268,7 +270,7 @@ public class Main {
         if (colors.length == 1) {
             return "Einfarbig";
         }
-            return "Zweifarbig";
+        return "Zweifarbig";
     }
 
     private static String ageToDays(String value) {
