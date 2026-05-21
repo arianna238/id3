@@ -5,7 +5,9 @@ import de.uni_trier.wi2.pki.io.XMLWriter;
 import de.uni_trier.wi2.pki.postprocess.CrossValidator;
 import de.uni_trier.wi2.pki.postprocess.ReducedErrorPruner;
 import de.uni_trier.wi2.pki.preprocess.BinningDiscretizer;
+import de.uni_trier.wi2.pki.preprocess.EqualFrequencyDiscretization;
 import de.uni_trier.wi2.pki.preprocess.EqualWidthDiscretization;
+import de.uni_trier.wi2.pki.preprocess.KMeansDiscretizer;
 import de.uni_trier.wi2.pki.tree.DecisionTree;
 import de.uni_trier.wi2.pki.util.ID3Utils;
 
@@ -27,7 +29,7 @@ public class Main {
     // Fuer die Aufgabe wird 5-fold cross-validation benutzt.
     private static final int NUMBER_OF_FOLDS = 5;
 
-    // Begrenzung der Baumtiefe, damit der Baum nicht zu gross wird und
+    // Begrenzung der Baumtiefe, damit der Baum nicht zu gross wird.
     private static final int MAX_TREE_DEPTH = 4;
 
     public static void main(String[] args) {
@@ -37,7 +39,7 @@ public class Main {
         try {
             parsedLines = CSVReader.readCsvToArray("target/classes/" + FILE_NAME, ",", true);
         } catch (IOException e) {
-            System.out.println("File kann nicht gelesen werden"+e.getMessage());
+            System.out.println("File kann nicht gelesen werden: " + e.getMessage());
             return;
         }
 
@@ -46,7 +48,6 @@ public class Main {
             System.out.println("Keine Daten gefunden.");
             return;
         }
-
 
         List<Object[]> dataset = new ArrayList<>();
 
@@ -57,13 +58,12 @@ public class Main {
                 continue;
             }
 
-
             // Neue interne Reihenfolge:
             // 0 = Breed als Mix oder Pure
-            // 1 = Color als Einfarbig/Zweifarbig/Mehrfarbig
+            // 1 = Color als Einfarbig/Zweifarbig
             // 2 = Animal Type
-            // 3 = Age upon Outcome in Bins
-            // 4 = AdoptedYesNo-> Label
+            // 3 = Age upon Outcome in Tagen
+            // 4 = AdoptedYesNo -> Label
             Object[] row = new Object[5];
 
             row[0] = simplifyBreed(line[10]);
@@ -80,18 +80,30 @@ public class Main {
             row[4] = adoptedYesNo(outcomeType);
 
             dataset.add(row);
-
         }
+
         // Wenn nach der Filterung keine Daten vorhanden sind, abbrechen.
         if (dataset.isEmpty()) {
             System.out.println("Es gibt keine Datensaetze");
             return;
         }
-    // Aufgabe 1b: numerische Attribute diskretisieren.
-    // In unserer vorbereiteten Tabelle ist nur das Alter numerisch.
-    // Interne Position 3 = Age upon Outcome in Tagen.
-        BinningDiscretizer discretizer = new EqualWidthDiscretization();
-        dataset = discretizer.discretize(NUMBER_OF_BINS, dataset, 3);
+
+        // Aufgabe 1b: numerische Attribute diskretisieren.
+        // In unserer Tabelle ist nur das Alter numerisch.
+        // Interne Position 3 = Age upon Outcome in Tagen.
+        BinningDiscretizer equalWidth = new EqualWidthDiscretization();
+        BinningDiscretizer equalFrequency = new EqualFrequencyDiscretization();
+        BinningDiscretizer kMeans = new KMeansDiscretizer();
+
+        // Diese beiden Aufrufe sind nur zum Testen,
+        // damit alle Binning-Verfahren einmal ausgefuehrt werden.
+        equalFrequency.discretize(NUMBER_OF_BINS, dataset, 3);
+        kMeans.discretize(NUMBER_OF_BINS, dataset, 3);
+
+        // Fuer das eigentliche Training benutzen wir EqualWidth.
+        dataset = equalWidth.discretize(NUMBER_OF_BINS, dataset, 3);
+
+        System.out.println("Alle drei Binning-Verfahren wurden ausgefuehrt.");
 
         // Aufgabe 2: Cross-Validation ohne Pruning.
         System.out.println("Cross-Validation ohne Pruning:");
@@ -120,7 +132,6 @@ public class Main {
             e.printStackTrace();
         }
     }
-
 
     private static DecisionTree createTreeWithPruning(List<Object[]> dataset, Integer labelAttributeIndex) {
         if (dataset == null || dataset.size() < 2) {
@@ -203,6 +214,7 @@ public class Main {
         if (colors.length == 1) {
             return "Einfarbig";
         }
+
         return "Zweifarbig";
     }
 
@@ -248,10 +260,10 @@ public class Main {
         return "0";
     }
 
-    private static String adoptedYesNo(String outcomeType){
-        outcomeType= clean(outcomeType);
+    private static String adoptedYesNo(String outcomeType) {
+        outcomeType = clean(outcomeType);
 
-        if(outcomeType.equalsIgnoreCase("Adoption")){
+        if (outcomeType.equalsIgnoreCase("Adoption")) {
             return "True";
         }
         return "False";
