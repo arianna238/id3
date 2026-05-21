@@ -9,7 +9,7 @@ import java.util.Comparator;
 /**
  * Class that holds logic for discretizing values.
  */
-public class EqualFrequencyDiscretization extends BinningDiscretizer {
+public class  EqualFrequencyDiscretization extends BinningDiscretizer {
 
     /**
      * Discretizes a collection of examples according to the number of bins and the respective attribute ID.

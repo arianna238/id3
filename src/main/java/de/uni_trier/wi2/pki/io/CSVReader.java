@@ -1,12 +1,13 @@
 package de.uni_trier.wi2.pki.io;
 
+import java.io.BufferedReader;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.io.BufferedReader;
-
 /**
  * Is used to read in CSV files.
  */
@@ -23,22 +24,23 @@ public class CSVReader {
      */
     public static List<String[]> readCsvToArray(String relativePath, String delimiter, boolean ignoreHeader) throws IOException {
         List<String[]> parsedLines = new ArrayList<>();
-        Path csvPath = Path.of(relativePath);
 
-        try (BufferedReader reader = Files.newBufferedReader(csvPath)) {
-            String currentLine;
-            boolean skipLine = ignoreHeader;
+        FileInputStream fileInputStream = new FileInputStream(relativePath);
+        InputStreamReader inputStreamReader = new InputStreamReader(fileInputStream);
+        BufferedReader reader = new BufferedReader(inputStreamReader);
 
-            while ((currentLine = reader.readLine()) != null) {
-                if (skipLine) {
-                    skipLine = false;
-                    continue;
-                }
+        String currentLine;
 
-                String[] columns = currentLine.split(java.util.regex.Pattern.quote(delimiter), -1);
-                parsedLines.add(columns);
-            }
+        if (ignoreHeader) {
+            reader.readLine();
         }
+
+        while ((currentLine = reader.readLine()) != null) {
+            String[] columns = currentLine.split(delimiter, -1);
+            parsedLines.add(columns);
+        }
+
+        reader.close();
 
         return parsedLines;
 

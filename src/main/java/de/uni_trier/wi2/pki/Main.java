@@ -32,12 +32,10 @@ public class Main {
 
     public static void main(String[] args) {
 
-        final String DELIMITER = ",";
-
         // CSV einlesen
         List<String[]> parsedLines;
         try {
-            parsedLines = CSVReader.readCsvToArray("target/classes/" + FILE_NAME, DELIMITER, true);
+            parsedLines = CSVReader.readCsvToArray("target/classes/" + FILE_NAME, ",", true);
         } catch (IOException e) {
             System.out.println("File kann nicht gelesen werden"+e.getMessage());
             return;
@@ -49,22 +47,7 @@ public class Main {
             return;
         }
 
-        // Wir benutzen diese Spalten aus der originalen CSV:
-        // 10 = Breed
-        // 11 = Color
-        // 7  = Animal Type
-        // 9  = Age upon Outcome
-        // 5  = Outcome Type -> Label
-        //
-        // Animal ID, Name, DateTime und Geschlecht werden nicht benutzt.
-        int[] usedColumns = {10, 11, 7, 9, 5};
 
-        // Neue interne Reihenfolge:
-        // 0 = Breed als Mix oder Pure
-        // 1 = Color als Einfarbig/Zweifarbig/Mehrfarbig
-        // 2 = Animal Type
-        // 3 = Age upon Outcome in Bins
-        // 4 = AdoptedYesNo-> Label
         List<Object[]> dataset = new ArrayList<>();
 
         // CSV-Zeilen in Object[] umwandeln.
@@ -74,57 +57,41 @@ public class Main {
                 continue;
             }
 
-            Object[] row = new Object[usedColumns.length];
 
-            // Nur die ausgewaehlten Spalten werden uebernommen.
-            for (int i = 0; i < usedColumns.length; i++) {
-                row[i] = clean(line[usedColumns[i]]);
-            }
+            // Neue interne Reihenfolge:
+            // 0 = Breed als Mix oder Pure
+            // 1 = Color als Einfarbig/Zweifarbig/Mehrfarbig
+            // 2 = Animal Type
+            // 3 = Age upon Outcome in Bins
+            // 4 = AdoptedYesNo-> Label
+            Object[] row = new Object[5];
 
-            // Breed steht intern an Position 0.
-            // Aus vielen Rassen wird nur Mix oder Pure gemacht.
-            row[0] = simplifyBreed(String.valueOf(row[0]));
+            row[0] = simplifyBreed(line[10]);
+            row[1] = colorToClass(line[11]);
+            row[2] = clean(line[7]);
+            row[3] = ageToDays(line[9]);
 
-            // Color steht intern an Position 1.
-            // Aus vielen Farben wird Einfarbig, Zweifarbig oder Mehrfarbig gemacht.
-            row[1] = colorToClass(String.valueOf(row[1]));
+            String outcomeType = clean(line[5]);
 
-            // Age upon Outcome steht intern an Position 3.
-            // Werte wie "2 years", "3 months" oder "1 week" werden in Tage umgerechnet.
-            row[3] = ageToDays(String.valueOf(row[3]));
-
-            // Daraus machen wir unser binaeres Label AdoptedYesNo.
-            String outcomeType = String.valueOf(row[LABEL_ATTR_INDEX]);
-
-            // Zeilen ohne Label werden nicht benutzt.
             if (outcomeType.isEmpty()) {
                 continue;
             }
 
-            // Adoption = true, alles andere = false.
-            row[LABEL_ATTR_INDEX] = adoptedYesNo(outcomeType);
+            row[4] = adoptedYesNo(outcomeType);
 
             dataset.add(row);
+
         }
         // Wenn nach der Filterung keine Daten vorhanden sind, abbrechen.
         if (dataset.isEmpty()) {
             System.out.println("Es gibt keine Datensaetze");
             return;
         }
-
-        // Automatisch erkennen, welche Attribute numerisch sind.
-        ArrayList<Boolean> attrIsContinuous = findContinuousAttributes(dataset, LABEL_ATTR_INDEX);
-
-        // Aufgabe 1b: numerische Attribute diskretisieren.
-        // Hier wird EqualWidthDiscretization verwendet.
+    // Aufgabe 1b: numerische Attribute diskretisieren.
+    // In unserer vorbereiteten Tabelle ist nur das Alter numerisch.
+    // Interne Position 3 = Age upon Outcome in Tagen.
         BinningDiscretizer discretizer = new EqualWidthDiscretization();
-
-        for (int i = 0; i < attrIsContinuous.size(); i++) {
-            // Das Label wird nicht diskretisiert.
-            if (i != LABEL_ATTR_INDEX && attrIsContinuous.get(i)) {
-                dataset = discretizer.discretize(NUMBER_OF_BINS, dataset, i);
-            }
-        }
+        dataset = discretizer.discretize(NUMBER_OF_BINS, dataset, 3);
 
         // Aufgabe 2: Cross-Validation ohne Pruning.
         System.out.println("Cross-Validation ohne Pruning:");
@@ -154,40 +121,6 @@ public class Main {
         }
     }
 
-    private static ArrayList<Boolean> findContinuousAttributes(List<Object[]> dataset, int labelIndex) {
-        ArrayList<Boolean> result = new ArrayList<>();
-
-        int numberOfAttributes = dataset.get(0).length;
-
-        for (int i = 0; i < numberOfAttributes; i++) {
-            // Das Label wird nie als kontinuierliches Attribut behandelt.
-            if (i == labelIndex) {
-                result.add(false);
-            } else {
-                result.add(isNumericColumn(dataset, i));
-            }
-        }
-
-        return result;
-    }
-
-    private static boolean isNumericColumn(List<Object[]> dataset, int attributeIndex) {
-        for (Object[] row : dataset) {
-            String value = String.valueOf(row[attributeIndex]);
-
-            if (value.isEmpty()) {
-                return false;
-            }
-
-            try {
-                Double.parseDouble(value);
-            } catch (NumberFormatException e) {
-                return false;
-            }
-        }
-
-        return true;
-    }
 
     private static DecisionTree createTreeWithPruning(List<Object[]> dataset, Integer labelAttributeIndex) {
         if (dataset == null || dataset.size() < 2) {
