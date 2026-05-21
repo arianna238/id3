@@ -37,10 +37,12 @@ public class XMLWriter {
      * @throws IOException if something goes wrong.
      */
     public static void writeXML(String path, DecisionTree decisionTree) throws IOException {
-        // Datei oeffnen und dann die OutputStream-Methode benutzen
-        try (FileOutputStream fileOutputStream = new FileOutputStream(path)) {
-            writeXML(fileOutputStream, decisionTree);
-        }
+        FileOutputStream outputStream = new FileOutputStream(path);
+
+        writeXML(outputStream, decisionTree);
+
+        outputStream.close();
+
     }
 
     /**
@@ -50,15 +52,13 @@ public class XMLWriter {
      * @param decisionTree the tree to serialize.
      */
     public static void writeXML(OutputStream outputStream, DecisionTree decisionTree) {
-        // Root-Element <DecisionTree> erstellen
         Element rootElement = new Element(N_DECISION_TREE);
         Document document = new Document(rootElement);
 
-        // Entscheidungsbaum rekursiv in XML umwandeln
         addNode(decisionTree, rootElement);
 
-        // XML formatiert ausgeben
-        XMLOutputter outputter = new XMLOutputter(Format.getPrettyFormat());
+        XMLOutputter outputter = new XMLOutputter();
+        outputter.setFormat(Format.getPrettyFormat());
 
         try {
             outputter.output(document, outputStream);
@@ -74,7 +74,8 @@ public class XMLWriter {
      * @param xmlParentElem the parent element in the XML to append to.
      */
     private static void addNode(DecisionTreeNode decTreeNode, Element xmlParentElem) {
-        // Wenn der Knoten ein Blatt ist, wird ein LeafNode geschrieben
+        // Ein LeafNode ist ein Blatt im Baum.
+        // Dort steht die fertige Vorhersage, z.B. True oder False.
         if (decTreeNode instanceof DecisionTreeLeafNode) {
             DecisionTreeLeafNode leafNode = (DecisionTreeLeafNode) decTreeNode;
 
@@ -82,23 +83,25 @@ public class XMLWriter {
             leafElement.setAttribute(A_CLASS, leafNode.getLabelClass());
 
             xmlParentElem.addContent(leafElement);
-            return;
-        }
+        } else {
+            // Ein normaler Node ist eine Frage nach einem Attribut.
+            // attributeIndex sagt, welches Merkmal geprueft wird.
+            Element nodeElement = new Element(N_NODE);
+            nodeElement.setAttribute(A_ATTRIBUTE, String.valueOf(decTreeNode.getAttributeIndex()));
 
-        // Innerer Knoten: <Node attributeIndex="...">
-        Element nodeElement = new Element(N_NODE);
-        nodeElement.setAttribute(A_ATTRIBUTE, String.valueOf(decTreeNode.getAttributeIndex()));
-        xmlParentElem.addContent(nodeElement);
+            xmlParentElem.addContent(nodeElement);
 
-        // Fuer jeden Split ein <IF value="..."> erstellen
-        for (Map.Entry<String, DecisionTreeNode> split : decTreeNode.getSplits().entrySet()) {
-            Element ifElement = new Element(N_IF);
-            ifElement.setAttribute(A_VALUE, split.getKey());
+            // Jeder Split ist ein moeglicher Wert dieses Attributs.
+            // Daraus wird im XML ein IF-Zweig.
+            for (Map.Entry<String, DecisionTreeNode> split : decTreeNode.getSplits().entrySet()) {
+                Element ifElement = new Element(N_IF);
+                ifElement.setAttribute(A_VALUE, split.getKey());
 
-            nodeElement.addContent(ifElement);
+                nodeElement.addContent(ifElement);
 
-            // Kindknoten rekursiv unter IF einfuegen
-            addNode(split.getValue(), ifElement);
+                // Danach wird der Kindknoten unter diesem IF-Zweig eingefuegt.
+                addNode(split.getValue(), ifElement);
+            }
         }
     }
 }
