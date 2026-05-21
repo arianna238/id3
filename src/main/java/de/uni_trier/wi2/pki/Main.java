@@ -60,9 +60,9 @@ public class Main {
 
             // Neue interne Reihenfolge:
             // 0 = Breed als Mix oder Pure
-            // 1 = Color als Einfarbig/Zweifarbig/Mehrfarbig
+            // 1 = Color als Einfarbig/Zweifarbig
             // 2 = Animal Type
-            // 3 = Age upon Outcome in Bins
+            // 3 = Age upon Outcome in Tagen
             // 4 = AdoptedYesNo-> Label
             Object[] row = new Object[5];
 
