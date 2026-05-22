@@ -19,6 +19,7 @@ public class EqualWidthDiscretization extends BinningDiscretizer {
      */
     @Override
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
+        // Prüfen, ob die Eingaben gültig sind
         if (!ensureQualityStandards(examples, numberOfBins, attributeId)) {
             return new ArrayList<>();
         }
@@ -26,6 +27,7 @@ public class EqualWidthDiscretization extends BinningDiscretizer {
         double min = Double.MAX_VALUE;
         double max = -Double.MAX_VALUE;
 
+        // Max und Min des Attributes finden
         for (Object[] example : examples) {
             double value = Double.parseDouble(example[attributeId].toString());
             min = Math.min(min, value);
@@ -37,16 +39,19 @@ public class EqualWidthDiscretization extends BinningDiscretizer {
         List<Object[]> result = new ArrayList<>();
 
         for (Object[] example : examples) {
+            // Beispiel kopieren, sodass die Originaldaten nicht verändert werden
             Object[] copy = Arrays.copyOf(example, example.length);
             double value = Double.parseDouble(example[attributeId].toString());
 
             int bin;
 
             if (width == 0) {
+                // Wenn alle Werte gleich sind, kommen sie alle in denselben Bin
                 bin = 0;
             } else {
+                // Passenden Bin für den aktuellen Wert berechnen
                 bin = (int) ((value - min) / width);
-
+                // Der größte Wert kann halt auch mal direkt hinter dem letzten Bin landen.
                 if (bin >= numberOfBins) {
                     bin = numberOfBins - 1;
                 }

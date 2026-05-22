@@ -21,6 +21,7 @@ public class  EqualFrequencyDiscretization extends BinningDiscretizer {
      */
     @Override
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
+        // Prüfen, ob die Eingaben gültig sind
         if (!ensureQualityStandards(examples, numberOfBins, attributeId)) {
             return new ArrayList<>();
         }
@@ -31,6 +32,7 @@ public class  EqualFrequencyDiscretization extends BinningDiscretizer {
             sortedExamples.add(new IndexedExample(i, examples.get(i)));
         }
 
+        // Die Beispiele nach dem ausgewählten Attribut sortieren
         sortedExamples.sort(Comparator.comparingDouble(
                 item -> Double.parseDouble(item.example[attributeId].toString())
         ));
@@ -40,8 +42,11 @@ public class  EqualFrequencyDiscretization extends BinningDiscretizer {
 
         for (int i = 0; i < sortedExamples.size(); i++) {
             IndexedExample item = sortedExamples.get(i);
+            // Beispiel kopieren, damit die Originaldaten nicht verändert werden
             Object[] copy = Arrays.copyOf(item.example, item.example.length);
 
+
+            // Bin anhand der Position in der sortierten Liste berechnen
             int bin = (int) ((long) i * numberOfBins / numberOfExamples);
 
             if (bin >= numberOfBins) {
@@ -49,6 +54,7 @@ public class  EqualFrequencyDiscretization extends BinningDiscretizer {
             }
 
             copy[attributeId] = "bin_" + bin;
+            // Das Beispiel wieder an seine ursprüngliche Position
             discretizedExamples[item.originalIndex] = copy;
         }
 
@@ -61,6 +67,7 @@ public class  EqualFrequencyDiscretization extends BinningDiscretizer {
         return result;
     }
 
+    //Kleine Hilfsklasse, damit beim Sortieren der ursprüngliche Index erhalten bleibt
     private static class IndexedExample {
         private final int originalIndex;
         private final Object[] example;

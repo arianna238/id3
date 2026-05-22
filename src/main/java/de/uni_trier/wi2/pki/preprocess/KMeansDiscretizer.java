@@ -23,6 +23,7 @@ public class KMeansDiscretizer extends BinningDiscretizer {
      */
     @Override
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
+        // Prüfen, ob die Eingaben überhaupt gültig sind
         if (!ensureQualityStandards(examples, numberOfBins, attributeId)) {
             return new ArrayList<>();
         }
@@ -38,11 +39,14 @@ public class KMeansDiscretizer extends BinningDiscretizer {
         double[] centroids = initializeCentroids(values, k);
         int[] clusters = new int[values.length];
 
+        // Am Anfang gehört noch kein Wert zu einem Cluster
         Arrays.fill(clusters, -1);
 
+        // K-Means läuft so lange, bis sich nichts mehr ändert oder das Limit erreicht ist
         for (int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
             boolean changed = false;
 
+            // Jeder Wert wird dem nächsten Zentrum zugeordnet
             for (int i = 0; i < values.length; i++) {
                 int nearestIndex = findNearestCentroid(values[i], centroids);
 
@@ -52,6 +56,7 @@ public class KMeansDiscretizer extends BinningDiscretizer {
                 }
             }
 
+            // Zentren werden anhand der aktuellen Cluster neu berechnet
             double[] newCentroids = calculateNewCentroids(values, clusters, centroids, k);
             centroids = newCentroids;
 
@@ -62,6 +67,7 @@ public class KMeansDiscretizer extends BinningDiscretizer {
 
         List<Object[]> result = new ArrayList<>();
 
+        // Die Beispieldaten werden kopiert, damit die Originaldaten nicht verändert werden
         for (int i = 0; i < examples.size(); i++) {
             Object[] copy = Arrays.copyOf(examples.get(i), examples.get(i).length);
             copy[attributeId] = "cluster_" + clusters[i];
@@ -84,6 +90,7 @@ public class KMeansDiscretizer extends BinningDiscretizer {
 
         double[] centroids = new double[numberOfBins];
 
+        // Die Start-Zentren werden aus den sortierten Werten ausgewählt
         for (int i = 0; i < numberOfBins; i++) {
             int index = (int) ((long) i * sortedValues.length / numberOfBins);
             centroids[i] = sortedValues[index];
@@ -128,18 +135,20 @@ public class KMeansDiscretizer extends BinningDiscretizer {
             double[] values,
             int[] clusters,
             double[] oldCentroids,
-            int numberOfBins
-    ) {
+            int numberOfBins)
+    {
         double[] sums = new double[numberOfBins];
         int[] counts = new int[numberOfBins];
         double[] centroids = new double[numberOfBins];
 
+        // Für jeden Cluster werden Summe und Anzahl der Werte gezählt
         for (int i = 0; i < values.length; i++) {
             int cluster = clusters[i];
             sums[cluster] += values[i];
             counts[cluster]++;
         }
 
+        // Das neue Zentrum ist der Durchschnitt der Werte im Cluster
         for (int i = 0; i < numberOfBins; i++) {
             if (counts[i] == 0) {
                 centroids[i] = oldCentroids[i];

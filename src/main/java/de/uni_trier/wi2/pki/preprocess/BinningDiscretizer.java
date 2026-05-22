@@ -22,20 +22,22 @@ public abstract class BinningDiscretizer {
 
 
     protected boolean ensureQualityStandards(List<Object[]> examples, int numberOfBins, int attributeId) {
+        //Prüfen, ob überhaupt gültige Beispiele vorhanden sind
         if (!inspectExamples(examples)) {
             return false;
         }
+        //Prüfen, ob die Anzahl der Bins passt
         if (!inspectBin(numberOfBins, examples)) {
             return false;
         }
+        //Prüfen, ob die AttributeId gültig ist
         if (!inspectAttribute(attributeId, examples)) {
             return false;
         }
         return true;
     }
 
-    //Wird überprüft ob die datensätze leer sind und ob die null Werte haben
-
+    //Prüfen, ob die Beispiel-Liste existiert und nicht leer ist
     private boolean inspectExamples(List<Object[]> examples) {
         if (examples == null) {
             System.err.println("Das Beispiel ist null");
@@ -50,7 +52,7 @@ public abstract class BinningDiscretizer {
         return true;
     }
 
-    //Die Atributen werden validiert
+    //Prüfen, ob die angegebenen AttributeId im gültigen Bereich liegt
     private boolean inspectAttribute(int attributeId, List<Object[]> examples) {
         if (attributeId < 0) {
             System.err.println("AttributeId darf nicht negativ sein");
@@ -66,7 +68,8 @@ public abstract class BinningDiscretizer {
 
         return true;
     }
-    //Checks bin Voraussetzungen
+
+    //Prüfen, ob die Anzahl der Bins sinnvoll ist
     private boolean inspectBin(int numberOfBins, List<Object[]> examples) {
         if (numberOfBins <= 0) {
             System.err.println("Anzahl von Bins muss groesser als 0 sein");
