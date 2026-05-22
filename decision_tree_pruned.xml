@@ -28,6 +28,9 @@
       </Node>
     </IF>
     <IF value="Livestock">
+
+      <LeafNode class="True" />
+
       <Node attributeIndex="0">
         <IF value="Mix">
           <Node attributeIndex="1">
@@ -50,6 +53,7 @@
           </Node>
         </IF>
       </Node>
+
     </IF>
     <IF value="Dog">
       <Node attributeIndex="3">
