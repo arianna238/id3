@@ -31,6 +31,7 @@ public class ID3Utils {
      * @return The root node of the decision tree
      */
     public static DecisionTree createTree(Collection<Object[]> examples, int labelIndex, int maximumDepth) {
+        validateDataset(examples, labelIndex);
         return (DecisionTree) createTree(examples, labelIndex, maximumDepth, 1, null);
     }
 
@@ -44,6 +45,7 @@ public class ID3Utils {
             if (parent != null && parent.getElements() != null && !parent.getElements().isEmpty()) {
                 label = getDominantClass(parent.getElements(), labelIndex);
             }
+
 
             return createLeaf(parent, examples, label);
         }
@@ -138,8 +140,6 @@ public class ID3Utils {
         double bestGain = 0.0;
 
         // Alle Attribute pruefen, aber das Label ueberspringen.
-        // Wichtig: Keine feste Spalte wie 0 ueberspringen,
-        // weil andere Datensaetze andere Spaltenpositionen haben koennen.
         for (int i = 0; i < numberOfAttributes; i++) {
             if (i == labelIndex) {
                 continue;
@@ -249,5 +249,24 @@ public class ID3Utils {
         DecisionTree tree = new DecisionTree(-1, examples);
         tree.addSplit("default", new DecisionTreeLeafNode(tree, examples, label));
         return tree;
+    }
+
+    //Hilfsmethode
+    private static void validateDataset(Collection<Object[]> examples, int labelIndex) {
+        Object[] firstRow = examples.iterator().next();
+
+        if (labelIndex < 0 || labelIndex >= firstRow.length) {
+            throw new IllegalArgumentException("Der Index ist ungueltig.");
+        }
+
+        for (Object[] row : examples) {
+            if (row == null || row.length != firstRow.length) {
+                throw new IllegalArgumentException("Der Datensatz ist nicht einheitlich aufgebaut.");
+            }
+
+            if (row[labelIndex] == null || row[labelIndex].toString().trim().isEmpty()) {
+                throw new IllegalArgumentException("Eine Zeile hat kein Label.");
+            }
+        }
     }
 }

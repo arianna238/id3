@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Random;
 
 public class Main {
-    private static final String FILE_NAME = "Austin_Animal_Center_test.csv";
+    private static final String FILE_NAME = "Austin_Animal_Center.csv";
 
     // In der neuen internen Tabelle ist das Label an Position 4.
     private static final int LABEL_ATTR_INDEX = 4;
@@ -31,6 +31,13 @@ public class Main {
 
     // Begrenzung der Baumtiefe, damit der Baum nicht zu gross wird.
     private static final int MAX_TREE_DEPTH = 4;
+    private static final int BREED_COLUMN = 10;
+    private static final int COLOR_COLUMN = 11;
+    private static final int ANIMAL_TYPE_COLUMN = 7;
+    private static final int AGE_COLUMN = 9;
+    private static final int OUTCOME_TYPE_COLUMN = 5;
+    // Moegliche Werte: "equal-width", "equal-frequency", "k-means"
+    private static final String DISCRETIZATION_METHOD = "equal-width";
 
     public static void main(String[] args) {
 
@@ -57,26 +64,28 @@ public class Main {
             if (line.length < 12) {
                 continue;
             }
-
-            // Neue interne Reihenfolge:
-            // 0 = Breed als Mix oder Pure
-            // 1 = Color als Einfarbig/Zweifarbig
-            // 2 = Animal Type
-            // 3 = Age upon Outcome in Tagen
-            // 4 = AdoptedYesNo -> Label
+        // Interne Reihenfolge der Attribute:
+        // 0 = Breed als Mix, Pure oder Unbekannt
+        // 1 = Color als Einfarbig, Zweifarbig oder Unbekannt
+        // 2 = Animal Type
+        // 3 = Age upon Outcome in Tagen
+        // 4 = AdoptedYesNo -> Label
             Object[] row = new Object[5];
 
-            row[0] = simplifyBreed(line[10]);
-            row[1] = colorToClass(line[11]);
-            row[2] = clean(line[7]);
-            row[3] = ageToDays(line[9]);
+            row[0] = simplifyBreed(line[BREED_COLUMN]);
+            row[1] = colorToClass(line[COLOR_COLUMN]);
+            row[2] = clean(line[ANIMAL_TYPE_COLUMN]);
 
-            String outcomeType = clean(line[5]);
+            String ageInDays = ageToDays(line[AGE_COLUMN]);
+            if (ageInDays.isEmpty()) {
+                continue;
+            }
+            row[3] = ageInDays;
 
+            String outcomeType = clean(line[OUTCOME_TYPE_COLUMN]);
             if (outcomeType.isEmpty()) {
                 continue;
             }
-
             row[4] = adoptedYesNo(outcomeType);
 
             dataset.add(row);
@@ -90,20 +99,8 @@ public class Main {
 
         // Aufgabe 1b: numerische Attribute diskretisieren.
         // In unserer Tabelle ist nur das Alter numerisch.
-        // Interne Position 3 = Age upon Outcome in Tagen.
-        BinningDiscretizer equalWidth = new EqualWidthDiscretization();
-        BinningDiscretizer equalFrequency = new EqualFrequencyDiscretization();
-        BinningDiscretizer kMeans = new KMeansDiscretizer();
-
-        // Diese beiden Aufrufe sind nur zum Testen,
-        // damit alle Binning-Verfahren einmal ausgefuehrt werden.
-        equalFrequency.discretize(NUMBER_OF_BINS, dataset, 3);
-        kMeans.discretize(NUMBER_OF_BINS, dataset, 3);
-
-        // Fuer das eigentliche Training benutzen wir EqualWidth.
-        dataset = equalWidth.discretize(NUMBER_OF_BINS, dataset, 3);
-
-        System.out.println("Alle drei Binning-Verfahren wurden ausgefuehrt.");
+        BinningDiscretizer discretizer = createDiscretizer();
+        dataset = discretizer.discretize(NUMBER_OF_BINS, dataset, 3);
 
         // Aufgabe 2: Cross-Validation ohne Pruning.
         System.out.println("Cross-Validation ohne Pruning:");
@@ -195,6 +192,9 @@ public class Main {
     private static String simplifyBreed(String breed) {
         breed = clean(breed).toLowerCase();
 
+        if (breed.isEmpty()){
+            return "Unbekannt";
+        }
         if (breed.contains("mix")) {
             return "Mix";
         }
@@ -222,13 +222,13 @@ public class Main {
         value = clean(value).toLowerCase();
 
         if (value.isEmpty()) {
-            return "0";
+            return "";
         }
 
         String[] parts = value.split(" ");
 
         if (parts.length < 2) {
-            return "0";
+            return "";
         }
 
         int number;
@@ -236,7 +236,7 @@ public class Main {
         try {
             number = Integer.parseInt(parts[0]);
         } catch (NumberFormatException e) {
-            return "0";
+            return "";
         }
 
         String unit = parts[1];
@@ -267,5 +267,16 @@ public class Main {
             return "True";
         }
         return "False";
+    }
+    private static BinningDiscretizer createDiscretizer() {
+        if (DISCRETIZATION_METHOD.equals("equal-frequency")) {
+            return new EqualFrequencyDiscretization();
+        }
+
+        if (DISCRETIZATION_METHOD.equals("k-means")) {
+            return new KMeansDiscretizer();
+        }
+
+        return new EqualWidthDiscretization();
     }
 }

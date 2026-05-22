@@ -2,17 +2,114 @@
 <DecisionTree>
   <Node attributeIndex="2">
     <IF value="Bird">
-      <LeafNode class="False" />
+      <Node attributeIndex="1">
+        <IF value="Einfarbig">
+          <Node attributeIndex="3">
+            <IF value="bin_0">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_1">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="Zweifarbig">
+          <Node attributeIndex="3">
+            <IF value="bin_2">
+              <LeafNode class="True" />
+            </IF>
+            <IF value="bin_3">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_0">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_1">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
+      </Node>
     </IF>
     <IF value="Cat">
-      <LeafNode class="False" />
+      <Node attributeIndex="0">
+        <IF value="Mix">
+          <Node attributeIndex="3">
+            <IF value="bin_2">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_3">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_0">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_1">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="Pure">
+          <Node attributeIndex="3">
+            <IF value="bin_2">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_3">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_0">
+              <LeafNode class="True" />
+            </IF>
+            <IF value="bin_1">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Livestock">
+      <Node attributeIndex="3">
+        <IF value="bin_0">
+          <Node attributeIndex="0">
+            <IF value="Mix">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="Pure">
+              <LeafNode class="True" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="bin_1">
+          <LeafNode class="False" />
+        </IF>
+      </Node>
     </IF>
     <IF value="Dog">
       <Node attributeIndex="3">
+        <IF value="bin_2">
+          <Node attributeIndex="0">
+            <IF value="Mix">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="Pure">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
         <IF value="bin_3">
           <LeafNode class="False" />
         </IF>
         <IF value="bin_0">
+          <Node attributeIndex="1">
+            <IF value="Einfarbig">
+              <LeafNode class="True" />
+            </IF>
+            <IF value="Zweifarbig">
+              <LeafNode class="True" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="bin_1">
           <Node attributeIndex="1">
             <IF value="Einfarbig">
               <LeafNode class="False" />
@@ -22,13 +119,31 @@
             </IF>
           </Node>
         </IF>
-        <IF value="bin_1">
-          <LeafNode class="False" />
-        </IF>
       </Node>
     </IF>
     <IF value="Other">
-      <LeafNode class="False" />
+      <Node attributeIndex="1">
+        <IF value="Einfarbig">
+          <Node attributeIndex="0">
+            <IF value="Mix">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="Pure">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
+        <IF value="Zweifarbig">
+          <Node attributeIndex="0">
+            <IF value="Mix">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="Pure">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
+      </Node>
     </IF>
   </Node>
 </DecisionTree>

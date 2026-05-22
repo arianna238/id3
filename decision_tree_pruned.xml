@@ -5,10 +5,46 @@
       <LeafNode class="False" />
     </IF>
     <IF value="Cat">
-      <LeafNode class="False" />
+      <Node attributeIndex="0">
+        <IF value="Mix">
+          <LeafNode class="False" />
+        </IF>
+        <IF value="Pure">
+          <Node attributeIndex="3">
+            <IF value="bin_2">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_3">
+              <LeafNode class="False" />
+            </IF>
+            <IF value="bin_0">
+              <LeafNode class="True" />
+            </IF>
+            <IF value="bin_1">
+              <LeafNode class="False" />
+            </IF>
+          </Node>
+        </IF>
+      </Node>
+    </IF>
+    <IF value="Livestock">
+      <LeafNode class="True" />
     </IF>
     <IF value="Dog">
-      <LeafNode class="False" />
+      <Node attributeIndex="3">
+        <IF value="bin_2">
+          <LeafNode class="False" />
+        </IF>
+        <IF value="bin_3">
+          <LeafNode class="False" />
+        </IF>
+        <IF value="bin_0">
+          <LeafNode class="True" />
+        </IF>
+        <IF value="bin_1">
+          <LeafNode class="False" />
+        </IF>
+      </Node>
     </IF>
     <IF value="Other">
       <LeafNode class="False" />
