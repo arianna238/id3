@@ -28,28 +28,7 @@
       </Node>
     </IF>
     <IF value="Livestock">
-      <Node attributeIndex="0">
-        <IF value="Mix">
-          <Node attributeIndex="1">
-            <IF value="Einfarbig">
-              <LeafNode class="False" />
-            </IF>
-            <IF value="Zweifarbig">
-              <LeafNode class="True" />
-            </IF>
-          </Node>
-        </IF>
-        <IF value="Pure">
-          <Node attributeIndex="1">
-            <IF value="Einfarbig">
-              <LeafNode class="True" />
-            </IF>
-            <IF value="Zweifarbig">
-              <LeafNode class="False" />
-            </IF>
-          </Node>
-        </IF>
-      </Node>
+      <LeafNode class="True" />
     </IF>
     <IF value="Dog">
       <Node attributeIndex="3">
