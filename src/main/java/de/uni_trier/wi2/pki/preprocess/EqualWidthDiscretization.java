@@ -51,7 +51,7 @@ public class EqualWidthDiscretization extends BinningDiscretizer {
             } else {
                 // Passenden Bin für den aktuellen Wert berechnen
                 bin = (int) ((value - min) / width);
-                // Der größte Wert kann halt auch mal direkt hinter dem letzten Bin landen.
+                // Der größte Wert kann halt auch mal direkt hinter dem letzten Bin landen
                 if (bin >= numberOfBins) {
                     bin = numberOfBins - 1;
                 }

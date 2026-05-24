@@ -23,7 +23,7 @@ public class KMeansDiscretizer extends BinningDiscretizer {
      */
     @Override
     public List<Object[]> discretize(int numberOfBins, List<Object[]> examples, int attributeId) {
-        // Prüfen, ob die Eingaben überhaupt gültig sind
+        // Wir prüfen, ob die Eingaben gültig sind
         if (!ensureQualityStandards(examples, numberOfBins, attributeId)) {
             return new ArrayList<>();
         }
@@ -110,6 +110,7 @@ public class KMeansDiscretizer extends BinningDiscretizer {
         int nearestIndex = 0;
         double nearestDistance = Math.abs(value - centroids[0]);
 
+        // Alle Zentren durchgehen und den kleinsten Abstand suchen.
         for (int i = 1; i < centroids.length; i++) {
             double distance = Math.abs(value - centroids[i]);
 
@@ -119,6 +120,7 @@ public class KMeansDiscretizer extends BinningDiscretizer {
             }
         }
 
+        // Am Ende wird der Index des naechsten Zentrums zurueckgegeben.
         return nearestIndex;
     }
 
