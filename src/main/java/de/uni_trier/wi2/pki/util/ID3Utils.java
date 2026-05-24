@@ -252,6 +252,7 @@ public class ID3Utils {
     }
 
     //Hilfsmethode
+    // Prüft, ob der Datensatz für ID3 geeignet ist
     private static void validateDataset(Collection<Object[]> examples, int labelIndex) {
         Object[] firstRow = examples.iterator().next();
 

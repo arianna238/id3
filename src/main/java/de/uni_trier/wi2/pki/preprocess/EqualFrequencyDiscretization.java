@@ -28,6 +28,7 @@ public class  EqualFrequencyDiscretization extends BinningDiscretizer {
 
         List<IndexedExample> sortedExamples = new ArrayList<>();
 
+        // Index merken, damit die urspruengliche Reihenfolge erhalten bleibt
         for (int i = 0; i < examples.size(); i++) {
             sortedExamples.add(new IndexedExample(i, examples.get(i)));
         }
