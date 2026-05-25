@@ -5,6 +5,7 @@ import de.uni_trier.wi2.pki.util.ID3Utils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.BiFunction;
 
 /**
@@ -79,13 +80,13 @@ public class CrossValidator {
 
             accuracySum += accuracy;
 
-            System.out.println("Fold " + (i + 1) + " accuracy: " + accuracy);
+            System.out.println("Fold " + (i + 1) + " accuracy: " + formatAccuracy(accuracy));
         }
 
         // Durchschnittliche Accuracy über alle Folds berechnen
         double averageAccuracy = accuracySum / numFolds;
 
-        System.out.println("Durchschnittliche Classification Accuracy: " + averageAccuracy);
+        System.out.println("Durchschnittliche Classification Accuracy: " + formatAccuracy(averageAccuracy));
         System.out.println("Trainiere finales Modell mit allen Daten.");
 
         // Ein finales Modell mit dem ganzen Datensatz trainieren
@@ -94,5 +95,8 @@ public class CrossValidator {
         System.out.println("Finales Modell wurde trainiert.");
 
         return finalModel;
+    }
+    private static String formatAccuracy(double accuracy) {
+        return String.format(Locale.GERMANY, "%.3f %%", accuracy * 100);
     }
 }
