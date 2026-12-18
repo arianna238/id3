@@ -36,10 +36,7 @@ nodes by 75% while maintaining almost the same accuracy.
 
 Java, Maven, Machine Learning, XML
 
-## My Contribution
 
-I was responsible for data preprocessing and implemented
-most of the Java code for the ID3 project.
 
 This project helped me understand how machine learning
 algorithms work internally and how data quality influences
